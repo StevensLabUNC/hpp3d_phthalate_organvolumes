@@ -67,6 +67,11 @@ data <- data %>%
                                .default = "AGA"))
 
 
+# Combine "Hispanic" and "Other" categories
+data <- data %>% 
+  mutate(race_eth = ifelse(race_eth == "Hispanic", "Other", race_eth))
+
+
 # Indicator for if placental volume was measured
 data <- data %>% 
   mutate(hpp3d_placental_sono_performed = ifelse(is.na(placental_volume_v1), 0, 1))
