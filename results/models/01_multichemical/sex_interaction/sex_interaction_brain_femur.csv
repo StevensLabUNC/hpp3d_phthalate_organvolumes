@@ -1,0 +1,7 @@
+"","outcome",""
+"mixture:sex_nbMale","Unadjusted model for LMWP, log_brain_femur","0.918"
+"mixture:sex_nbMale","Adjusted model for LMWP, log_brain_femur","0.936"
+"mixture:sex_nbMale","Unadjusted model for HMWP, log_brain_femur","0.86"
+"mixture:sex_nbMale","Adjusted model for HMWP, log_brain_femur","0.855"
+"mixture:sex_nbMale","Unadjusted model for replacements, log_brain_femur","0.679"
+"mixture:sex_nbMale","Adjusted model for replacements, log_brain_femur","0.319"

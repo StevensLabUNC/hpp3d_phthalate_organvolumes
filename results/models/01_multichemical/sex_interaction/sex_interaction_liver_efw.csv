@@ -1,0 +1,7 @@
+"","outcome",""
+"mixture:sex_nbMale","Unadjusted model for LMWP, log_liver_efw","0.495"
+"mixture:sex_nbMale","Adjusted model for LMWP, log_liver_efw","0.341"
+"mixture:sex_nbMale","Unadjusted model for HMWP, log_liver_efw","0.844"
+"mixture:sex_nbMale","Adjusted model for HMWP, log_liver_efw","0.907"
+"mixture:sex_nbMale","Unadjusted model for replacements, log_liver_efw","0.435"
+"mixture:sex_nbMale","Adjusted model for replacements, log_liver_efw","0.875"

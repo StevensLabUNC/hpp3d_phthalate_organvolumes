@@ -1,0 +1,7 @@
+"","outcome",""
+"mixture:sex_nbMale","Unadjusted model for LMWP, log_brain","0.208"
+"mixture:sex_nbMale","Adjusted model for LMWP, log_brain","0.174"
+"mixture:sex_nbMale","Unadjusted model for HMWP, log_brain","0.832"
+"mixture:sex_nbMale","Adjusted model for HMWP, log_brain","0.816"
+"mixture:sex_nbMale","Unadjusted model for replacements, log_brain","0.411"
+"mixture:sex_nbMale","Adjusted model for replacements, log_brain","0.568"
