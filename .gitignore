@@ -1,2 +1,5 @@
 .Rhistory
+.Renviron
 derived_data/
+experimentation/
+.Rproj.user
