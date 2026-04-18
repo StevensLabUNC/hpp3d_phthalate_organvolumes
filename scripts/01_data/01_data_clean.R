@@ -81,4 +81,4 @@ data <- data %>%
          LGA = factor(LGA, levels = c("0", "1")))
 
 
-write_csv(data, "derived_data\\cleaned_dataset.csv", row.names = FALSE)
+write.csv(data, "derived_data\\cleaned_dataset.csv", row.names = FALSE)

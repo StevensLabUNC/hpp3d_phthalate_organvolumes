@@ -24,7 +24,7 @@ init <- mice(data, maxit=0)
 meth <- init$method
 predM <- init$predictorMatrix
 
-meth[1:160] <- ""
+meth[1:159] <- ""
 meth[c("bio_femurlength", "bio_headcircumf", "bio_abcircumf", "log_efw", "log_brain", "log_liver")] <- "2l.lmer"
 meth[c("age", "bmi")] <- "pmm"
 meth[c("sex_nb", "marital_status_r", "insurance_r")] <- "logreg"
