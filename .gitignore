@@ -1,6 +1,8 @@
 .Rhistory
 .Renviron
+.Rproj.user
+Makevars.local
 derived_data/
 experimentation/
-.Rproj.user
 results/models/03_trajectory/fits/
+
