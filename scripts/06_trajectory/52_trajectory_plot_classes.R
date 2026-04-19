@@ -1,3 +1,4 @@
+library(lcmm)
 
 brain3 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_3class_brain.rds")
 liver3 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_3class_liver.rds")

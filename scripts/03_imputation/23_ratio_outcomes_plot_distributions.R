@@ -1,4 +1,5 @@
 library(tidyverse)
+library(patchwork)
 
 imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>% 
   select(.imp, Record, visit, ga_us, bio_femurlength, log_efw, log_brain, log_liver) %>% 

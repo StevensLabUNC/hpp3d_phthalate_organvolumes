@@ -26,6 +26,25 @@ imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>%
 imp_data.t1 <- imp_data %>% 
   filter(!is.na(tri1_mep))
 
+# function for calculating results
+MIcombinevals <- function(MIcombineRes, digits, outcome) {
+  est <- MIcombineRes$coefficients
+  se <- sqrt(diag(MIcombineRes$variance))
+  x <- 1 - 0.05/2
+  tStat <- MIcombineRes$coefficients / sqrt(diag(MIcombineRes$variance))
+  pval <- round(2 * pt(-abs(tStat), df = MIcombineRes$df), digits)
+  lcl <- (MIcombineRes$coefficients) - qt(x, df = MIcombineRes$df) * se
+  ucl <- (MIcombineRes$coefficients) + qt(x, df = MIcombineRes$df) * se
+  est <- 100 * ((2 ** est) - 1); # Convert to percent difference
+  lcl <- 100 * ((2 ** lcl) - 1); # Convert to percent difference
+  ucl <- 100 * ((2 ** ucl) - 1); # Convert to percent difference
+  ci <- str_c(round(lcl, 2), ", ", round(ucl, 2))
+  estci <- str_c(round(est, 2), " (", round(lcl, 2), ", ", round(ucl,2), ")")
+  label <- outcome
+  results <- cbind(outcome, est, ci, estci, lcl, ucl, pval)
+  results[2,]
+}
+
 qgcompmod.fit.t1 <- function(out, covs, exps, mod.description){
   
   formula <- as.formula(paste(out, "~", paste(c(exps, covs), collapse = "+")))

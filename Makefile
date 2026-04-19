@@ -1,9 +1,29 @@
+-include Makevars.local
+
 .PHONY: all clean dirs
 
 
 all: \
+	results/tables/01_descriptive/table_sample_characteristics_full.html \
+	results/tables/01_descriptive/table_sample_characteristics_analytic.html \
+	results/figures/01_descriptive/organ_brain_volume_distribution.png \
+	results/figures/01_descriptive/biometric_ab_circumference_distribution.png \
+	results/figures/02_exposure/exposure_corr_pregnancy_average.png \
+	results/tables/02_exposure/table_exposure_distribution.html \
+	results/tables/02_exposure/table_exposure_lod.html \
+	results/figures/03_imputation/imputation_example_efw.png \
+	results/figures/01_descriptive/ratio_multipanel.png \
+	results/models/01_multichemical/preg_average/preg_average_liver.csv \
+	results/models/01_multichemical/trimester1/tri1_liver.csv \
+	results/models/01_multichemical/sex_interaction/sex_interaction_liver.csv \
+	results/figures/04_multichemical/forest_multichem_pavg_organ.png \
+	results/figures/04_multichemical/forest_multichem_t1_organ.png \
+	results/tables/03_multichemical/table_multichem_pavg_results.html \
+	results/tables/03_multichemical/table_multichem_sex_interaction.html \
+	results/models/02_singlechemical/single_chemical_liver.csv \
 	results/tables/04_singlechemical/table_singlechem_results.html \
 	results/figures/05_singlechemical/forest_singlechem_liver.png \
+	results/models/03_trajectory/trajectory_summary_table.csv \
 	results/figures/06_trajectory/trajectory_4class_curves.png \
 	results/qaqc/brain30reliability.csv
 
@@ -32,7 +52,7 @@ dirs:
 ## DATA CLEANING
 derived_data/cleaned_dataset.csv: scripts/01_data/01_data_clean.R \
                                   scripts/99_utils/config.R | dirs
-	Rscript scripts/01_data/01_data_clean.R
+	$(RSCRIPT) scripts/01_data/01_data_clean.R
 
 
 # DESCRIPTIVE
@@ -40,110 +60,120 @@ results/tables/01_descriptive/table_sample_characteristics_full.html \
 results/tables/01_descriptive/table_sample_characteristics_analytic.html: \
 scripts/02_descriptive/11_sample_characteristics_summarize.R \
 derived_data/cleaned_dataset.csv | dirs
-	Rscript scripts/02_descriptive/11_sample_characteristics_summarize.R
+	$(RSCRIPT) scripts/02_descriptive/11_sample_characteristics_summarize.R
 
 results/figures/01_descriptive/organ_brain_volume_distribution.png: \
 scripts/02_descriptive/12_organ_volume_plot_distributions.R \
 derived_data/cleaned_dataset.csv | dirs
-	Rscript scripts/02_descriptive/12_organ_volume_plot_distributions.R
+	$(RSCRIPT) scripts/02_descriptive/12_organ_volume_plot_distributions.R
 
 results/figures/01_descriptive/biometric_ab_circumference_distribution.png: \
 scripts/02_descriptive/13_biometrics_plot_distributions.R \
 derived_data/cleaned_dataset.csv | dirs
-	Rscript scripts/02_descriptive/13_biometrics_plot_distributions.R
+	$(RSCRIPT) scripts/02_descriptive/13_biometrics_plot_distributions.R
 
 results/figures/02_exposure/exposure_corr_pregnancy_average.png: \
 scripts/02_descriptive/14_exposure_plot_correlations.R \
 derived_data/cleaned_dataset.csv scripts/99_utils/config.R | dirs
-	Rscript scripts/02_descriptive/14_exposure_plot_correlations.R
+	$(RSCRIPT) scripts/02_descriptive/14_exposure_plot_correlations.R
 
 results/tables/02_exposure/table_exposure_distribution.html: \
 scripts/02_descriptive/15_exposure_summarize_distributions.R \
 derived_data/cleaned_dataset.csv scripts/99_utils/config.R | dirs
-	Rscript scripts/02_descriptive/15_exposure_summarize_distributions.R
+	$(RSCRIPT) scripts/02_descriptive/15_exposure_summarize_distributions.R
 
 results/tables/02_exposure/table_exposure_lod.html: \
 scripts/02_descriptive/16_exposure_summarize_lod.R | dirs
-	Rscript scripts/02_descriptive/16_exposure_summarize_lod.R
+	$(RSCRIPT) scripts/02_descriptive/16_exposure_summarize_lod.R
 
 
 ## IMPUTATION
 derived_data/imputed_dataset.csv: \
 scripts/03_imputation/21_imputation_run_mice.R \
 derived_data/cleaned_dataset.csv | dirs
-	Rscript scripts/03_imputation/21_imputation_run_mice.R
+	$(RSCRIPT) scripts/03_imputation/21_imputation_run_mice.R
 
 results/figures/03_imputation/imputation_example_efw.png: \
 scripts/03_imputation/22_imputation_plot_examples.R \
 derived_data/imputed_dataset.csv | dirs
-	Rscript scripts/03_imputation/22_imputation_plot_examples.R
+	$(RSCRIPT) scripts/03_imputation/22_imputation_plot_examples.R
 
 results/figures/01_descriptive/ratio_multipanel.png: \
 scripts/03_imputation/23_ratio_outcomes_plot_distributions.R \
 derived_data/imputed_dataset.csv | dirs
-	Rscript scripts/03_imputation/23_ratio_outcomes_plot_distributions.R
+	$(RSCRIPT) scripts/03_imputation/23_ratio_outcomes_plot_distributions.R
 
 
 ## MULTICHEMICAL
 results/models/01_multichemical/preg_average/preg_average_liver.csv: \
 scripts/04_multichemical/31_multichem_pavg_fit.R \
 derived_data/imputed_dataset.csv scripts/99_utils/config.R | dirs
-	Rscript scripts/04_multichemical/31_multichem_pavg_fit.R
+	$(RSCRIPT) scripts/04_multichemical/31_multichem_pavg_fit.R
 
 results/models/01_multichemical/trimester1/tri1_liver.csv: \
 scripts/04_multichemical/32_multichem_t1_fit.R \
 derived_data/imputed_dataset.csv scripts/99_utils/config.R | dirs
-	Rscript scripts/04_multichemical/32_multichem_t1_fit.R
+	$(RSCRIPT) scripts/04_multichemical/32_multichem_t1_fit.R
 
 results/models/01_multichemical/sex_interaction/sex_interaction_liver.csv: \
 scripts/04_multichemical/33_multichem_sexint_fit.R \
 derived_data/imputed_dataset.csv scripts/99_utils/config.R | dirs
-	Rscript scripts/04_multichemical/33_multichem_sexint_fit.R
+	$(RSCRIPT) scripts/04_multichemical/33_multichem_sexint_fit.R
 
 results/figures/04_multichemical/forest_multichem_pavg_organ.png: \
 scripts/04_multichemical/34_multichem_pavg_plot_results.R \
 results/models/01_multichemical/preg_average/preg_average_liver.csv | dirs
-	Rscript scripts/04_multichemical/34_multichem_pavg_plot_results.R
+	$(RSCRIPT) scripts/04_multichemical/34_multichem_pavg_plot_results.R
+	
+results/figures/04_multichemical/forest_multichem_t1_organ.png: \
+scripts/04_multichemical/35_multichem_t1_plot_results.R \
+results/models/01_multichemical/trimester1/tri1_liver.csv | dirs
+	$(RSCRIPT) scripts/04_multichemical/35_multichem_t1_plot_results.R
 
 results/tables/03_multichemical/table_multichem_pavg_results.html: \
 scripts/04_multichemical/36_multichem_make_tables.R \
 results/models/01_multichemical/preg_average/preg_average_liver.csv | dirs
-	Rscript scripts/04_multichemical/36_multichem_make_tables.R
+	$(RSCRIPT) scripts/04_multichemical/36_multichem_make_tables.R
+	
+results/tables/03_multichemical/table_multichem_sex_interaction.html: \
+scripts/04_multichemical/37_multichem_sexint_make_table.R \
+results/models/01_multichemical/sex_interaction/sex_interaction_liver.csv | dirs
+	$(RSCRIPT) scripts/04_multichemical/37_multichem_sexint_make_table.R
 
 
 ## SINGLE CHEMICAL
 results/models/02_singlechemical/single_chemical_liver.csv: \
 scripts/05_singlechemical/41_singlechem_fit.R \
 derived_data/imputed_dataset.csv scripts/99_utils/config.R | dirs
-	Rscript scripts/05_singlechemical/41_singlechem_fit.R
+	$(RSCRIPT) scripts/05_singlechemical/41_singlechem_fit.R
 
 results/tables/04_singlechemical/table_singlechem_results.html: \
 scripts/05_singlechemical/42_singlechem_make_tables.R \
 results/models/02_singlechemical/single_chemical_liver.csv | dirs
-	Rscript scripts/05_singlechemical/42_singlechem_make_tables.R
+	$(RSCRIPT) scripts/05_singlechemical/42_singlechem_make_tables.R
 
 results/figures/05_singlechemical/forest_singlechem_liver.png: \
 scripts/05_singlechemical/43_singlechem_plot_results.R \
 results/models/02_singlechemical/single_chemical_liver.csv | dirs
-	Rscript scripts/05_singlechemical/43_singlechem_plot_results.R
+	$(RSCRIPT) scripts/05_singlechemical/43_singlechem_plot_results.R
 
 
 ## TRAJECTORY MODELS
 results/models/03_trajectory/trajectory_summary_table.csv: \
 scripts/06_trajectory/51_trajectory_fit_latent_classes.R \
 derived_data/imputed_dataset.csv | dirs
-	Rscript scripts/06_trajectory/51_trajectory_fit_latent_classes.R
+	$(RSCRIPT) scripts/06_trajectory/51_trajectory_fit_latent_classes.R
 
 results/figures/06_trajectory/trajectory_4class_curves.png: \
 scripts/06_trajectory/52_trajectory_plot_classes.R \
 results/models/03_trajectory/trajectory_summary_table.csv | dirs
-	Rscript scripts/06_trajectory/52_trajectory_plot_classes.R
+	$(RSCRIPT) scripts/06_trajectory/52_trajectory_plot_classes.R
 
 
 ## QAQC
 results/qaqc/brain30reliability.csv: \
 scripts/07_qaqc/61_qaqc_volume_reliability.R | dirs
-	Rscript scripts/07_qaqc/61_qaqc_volume_reliability.R
+	$(RSCRIPT) scripts/07_qaqc/61_qaqc_volume_reliability.R
 
 
 ## CLEANING
