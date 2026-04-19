@@ -4,6 +4,8 @@ library(qgcomp)
 library(qgcompint)
 library(mitools)
 
+source("scripts\\99_utils\\config.R")
+
 imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>% 
   filter(.imp > 0) %>%
   filter(visit %in% c(1, 5, 7)) %>% 
@@ -40,17 +42,6 @@ imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>%
          drugs_new = as.factor(drugs_new),
          alcohol_new = as.factor(alcohol_new))
 
-explist_lmw <- c("preg_mep", "preg_dnbp", "preg_dibp")
-explist_hmw <- c("preg_mbzp", "preg_mcpp", "preg_dehp", "preg_dinp", "preg_mcnp")
-explist_rep <- c("preg_dehtp", "preg_dinch")
-
-explist_log_lmw <- paste0("log_", explist_lmw)
-explist_log_hmw <- paste0("log_", explist_hmw)
-explist_log_rep <- paste0("log_", explist_rep)
-
-explist_iqr_lmw <- paste0("iqr_", explist_lmw)
-explist_iqr_hmw <- paste0("iqr_", explist_hmw)
-explist_iqr_rep <- paste0("iqr_", explist_rep)
 
 sexint.unadj.cov <- c('ga_us', 'ga_sq', 'sex_nb')
 
