@@ -1,6 +1,8 @@
 library(lcmm)
 library(tidyverse)
 
+set.seed(13)
+
 imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>%
   filter(.imp == 0) %>% 
   filter(visit %in% c(1, 4, 5, 7)) %>% 
