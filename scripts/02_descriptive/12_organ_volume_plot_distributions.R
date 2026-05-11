@@ -67,4 +67,3 @@ brain_liver <- data %>%
        subtitle = "Visit 1, n = 119; Visit 5, n = 138; Visit 7, n = 111")
 
 ggsave("results\\figures\\01_descriptive\\ratio_brain_liver_distribution.png", brain_liver)
-

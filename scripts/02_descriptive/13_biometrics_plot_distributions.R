@@ -13,7 +13,7 @@ hc <- data %>%
        title = "Head circumference measurements",
        subtitle = "Visit 1, n = 301; Visit 4, n = 262; Visit 7, n = 257")
 
-ggsave("results\\figures\\01_descriptive\\ratio_brain_liver_distribution.png", hc)
+ggsave("results\\figures\\01_descriptive\\biometric_head_circumference_distribution.png", hc)
 
 
 ac <- data %>% 
