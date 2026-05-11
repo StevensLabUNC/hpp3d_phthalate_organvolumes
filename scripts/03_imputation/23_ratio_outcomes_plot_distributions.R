@@ -87,8 +87,7 @@ brain <- imp_sum %>%
        y = "Brain volume (cm^3)",
        shape = "Visit",
        color = "Visit",
-       title = "Brain volume",
-       subtitle = "Mean of values across imputations")
+       title = "Brain volume")
 
 liver <- imp_sum %>%
   filter(visit %in% c(1, 5, 7)) %>% 
@@ -98,8 +97,7 @@ liver <- imp_sum %>%
        y = "Liver volume (cm^3)",
        shape = "Visit",
        color = "Visit",
-       title = "Liver volume",
-       subtitle = "Mean of values across imputations")
+       title = "Liver volume")
 
 brain_efw <- imp_sum %>%
   filter(visit %in% c(1, 5, 7)) %>% 
@@ -109,8 +107,7 @@ brain_efw <- imp_sum %>%
        y = "Brain volume to EFW ratio",
        shape = "Visit",
        color = "Visit",
-       title = "Brain volume to EFW ratio",
-       subtitle = "Mean of ratios across imputations")
+       title = "Brain volume to EFW ratio")
 
 liver_efw <- imp_sum %>%
   filter(visit %in% c(1, 5, 7)) %>% 
@@ -120,8 +117,7 @@ liver_efw <- imp_sum %>%
        y = "Liver volume to EFW ratio",
        shape = "Visit",
        color = "Visit",
-       title = "Liver volume to EFW ratio",
-       subtitle = "Mean of ratios across imputations")
+       title = "Liver volume to EFW ratio")
 
 brain_femur <- imp_sum %>%
   filter(visit %in% c(1, 5, 7)) %>% 
@@ -131,8 +127,7 @@ brain_femur <- imp_sum %>%
        y = "Brain volume to femur length ratio",
        shape = "Visit",
        color = "Visit",
-       title = "Brain volume to femur length ratio",
-       subtitle = "Mean of ratios across imputations")
+       title = "Brain volume to femur length ratio")
 
 liver_femur <- imp_sum %>%
   filter(visit %in% c(1, 5, 7)) %>% 
@@ -142,8 +137,7 @@ liver_femur <- imp_sum %>%
        y = "Liver volume to femur length ratio",
        shape = "Visit",
        color = "Visit",
-       title = "Liver volume to femur length ratio",
-       subtitle = "Mean of ratios across imputations")
+       title = "Liver volume to femur length ratio")
 
 comb <- (brain | brain_efw | brain_femur) /
   (liver | liver_efw | liver_femur)
