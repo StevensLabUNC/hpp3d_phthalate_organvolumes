@@ -8,6 +8,7 @@ all: \
 	results/tables/01_descriptive/table_sample_characteristics_analytic.html \
 	results/figures/01_descriptive/organ_brain_volume_distribution.png \
 	results/figures/01_descriptive/biometric_ab_circumference_distribution.png \
+	results/figures/01_descriptive/observed_multipanel.png \
 	results/figures/02_exposure/exposure_corr_pregnancy_average.png \
 	results/tables/02_exposure/table_exposure_distribution.html \
 	results/tables/02_exposure/table_exposure_lod.html \
@@ -85,6 +86,11 @@ derived_data/cleaned_dataset.csv scripts/99_utils/config.R | dirs
 results/tables/02_exposure/table_exposure_lod.html: \
 scripts/02_descriptive/16_exposure_summarize_lod.R | dirs
 	$(RSCRIPT) scripts/02_descriptive/16_exposure_summarize_lod.R
+	
+results/figures/01_descriptive/observed_multipanel.png: \
+scripts/02_descriptive/17_observed_values_plot_distributions.R \
+derived_data/cleaned_dataset.csv | dirs
+	$(RSCRIPT) scripts/02_descriptive/17_observed_values_plot_distributions.R
 
 
 ## IMPUTATION
