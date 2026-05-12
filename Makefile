@@ -19,6 +19,7 @@ all: \
 	results/models/01_multichemical/sex_interaction/sex_interaction_liver.csv \
 	results/figures/04_multichemical/forest_multichem_pavg_organ.png \
 	results/figures/04_multichemical/forest_multichem_t1_organ.png \
+	results/figures/04_multichemical/forest_allmodels_pavg_organ.png \
 	results/tables/03_multichemical/table_multichem_pavg_results.html \
 	results/tables/03_multichemical/table_multichem_sex_interaction.html \
 	results/models/02_singlechemical/single_chemical_liver.csv \
@@ -135,6 +136,12 @@ results/figures/04_multichemical/forest_multichem_t1_organ.png: \
 scripts/04_multichemical/35_multichem_t1_plot_results.R \
 results/models/01_multichemical/trimester1/tri1_liver.csv | dirs
 	$(RSCRIPT) scripts/04_multichemical/35_multichem_t1_plot_results.R
+	
+results/figures/04_multichemical/forest_allmodels_pavg_organ.png: \
+scripts/04_multichemical/38_allmodels_pavg_plot_results.R \
+results/models/01_multichemical/preg_average/preg_average_liver.csv \
+results/models/02_singlechemical/single_chemical_liver.csv | dirs
+	$(RSCRIPT) scripts/04_multichemical/38_allmodels_pavg_plot_results.R
 
 results/tables/03_multichemical/table_multichem_pavg_results.html: \
 scripts/04_multichemical/36_multichem_make_tables.R \
@@ -145,7 +152,7 @@ results/tables/03_multichemical/table_multichem_sex_interaction.html: \
 scripts/04_multichemical/37_multichem_sexint_make_table.R \
 results/models/01_multichemical/sex_interaction/sex_interaction_liver.csv | dirs
 	$(RSCRIPT) scripts/04_multichemical/37_multichem_sexint_make_table.R
-
+	
 
 ## SINGLE CHEMICAL
 results/models/02_singlechemical/single_chemical_liver.csv: \
