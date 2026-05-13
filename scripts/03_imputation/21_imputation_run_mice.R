@@ -88,7 +88,7 @@ imp_data <- mice(data,
                  predictorMatrix = predM,
                  m = 10,
                  maxit = 20,
-                 seed = 33)
+                 seed = 13)
 
 long_data <- complete(imp_data, action = "long", include = TRUE)
 

@@ -4,7 +4,7 @@ imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>%
   filter(.imp > 0)
 
 femur <- imp_data %>% 
-  filter(Record %in% c(3, 26, 31, 56, 179, 211, 235, 275, 301)) %>% 
+  filter(Record %in% c(3, 25, 31, 56, 179, 211, 235, 275, 301)) %>% 
   ggplot(aes(x = ga_us,
              y = bio_femurlength,
              color = factor(visit))) +
@@ -19,7 +19,7 @@ femur <- imp_data %>%
 ggsave("results\\figures\\03_imputation\\imputation_example_femur.png", femur, width = 8, height = 6, dpi = 300)
 
 efw <- imp_data %>% 
-  filter(Record %in% c(3, 26, 31, 56, 179, 211, 235, 275, 301)) %>% 
+  filter(Record %in% c(3, 25, 31, 56, 179, 211, 235, 275, 301)) %>% 
   ggplot(aes(x = ga_us,
              y = log_efw,
              color = factor(visit))) +
