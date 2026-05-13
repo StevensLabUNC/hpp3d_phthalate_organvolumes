@@ -27,6 +27,7 @@ all: \
 	results/figures/05_singlechemical/forest_singlechem_liver.png \
 	results/models/03_trajectory/trajectory_summary_table.csv \
 	results/figures/06_trajectory/trajectory_4class_curves.png \
+	results/tables/05_trajectory/trajectory_group_table.html \
 	results/qaqc/brain30reliability.csv
 
 
@@ -48,6 +49,7 @@ dirs:
 	mkdir -p results/tables/02_exposure
 	mkdir -p results/tables/03_multichemical
 	mkdir -p results/tables/04_singlechemical
+	mkdir -p results/tables/05_trajectory
 	mkdir -p results/qaqc
 
 
@@ -181,6 +183,12 @@ results/figures/06_trajectory/trajectory_4class_curves.png: \
 scripts/06_trajectory/52_trajectory_plot_classes.R \
 results/models/03_trajectory/trajectory_summary_table.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/52_trajectory_plot_classes.R
+	
+results/tables/05_trajectory/trajectory_group_table.html: \
+scripts/06_trajectory/53_trajectory_association_outcomes.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R \
+results/models/03_trajectory/trajectory_summary_table.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/53_trajectory_association_outcomes.R
 
 
 ## QAQC
