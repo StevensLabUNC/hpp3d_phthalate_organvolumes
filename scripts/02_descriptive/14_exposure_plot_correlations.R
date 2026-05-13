@@ -7,7 +7,8 @@ source("scripts\\99_utils\\config.R")
 
 data <- read.csv("derived_data\\cleaned_dataset.csv") %>%
   group_by(Record) %>% 
-  slice(1)
+  slice(1) %>% 
+  filter(a_sample == 1)
 
 # Pregnancy Average Concentrations
 exps <- data[, preg_exposures]

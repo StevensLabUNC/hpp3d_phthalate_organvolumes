@@ -4,7 +4,11 @@ library(gt)
 
 raw_data_path <- Sys.getenv("RAW_DATA")
 
-all <- read_csv(raw_data_path)
+all <- read_csv(raw_data_path) %>% 
+  group_by(Record) %>% 
+  mutate(a_sample = as.integer(any(!is.na(hpp3d_rot30_brain_1) | !is.na(hpp3d_rot30_liver_1)))) %>% 
+  ungroup() %>% 
+  filter(a_sample == 1)
 
 ind <- c("MEP",
          "MBP", "MHBP",

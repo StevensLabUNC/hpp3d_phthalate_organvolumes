@@ -7,12 +7,13 @@ source("scripts\\99_utils\\config.R")
 
 data <- read.csv("derived_data\\cleaned_dataset.csv") %>% 
   group_by(Record) %>% 
-  slice(1)
+  slice(1) %>% 
+  filter(a_sample == 1)
 
 all_exps <- data[, c("Record", preg_exposures, t1_exposures)]
 
-n_preg <- 218
-n_t1 <- 184
+n_preg <- 213
+n_t1 <- 180
 
 lmw <- c("mep", "dnbp", "dibp")
 hmw <- c("mbzp", "mcpp", "dehp", "dinp", "mcnp")

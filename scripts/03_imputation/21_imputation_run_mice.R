@@ -4,7 +4,7 @@ library(mice)
 data <- read.csv("derived_data\\cleaned_dataset.csv") %>% 
   filter(!(is.na(ga_us))) %>% 
   mutate(log_efw = log2(bio_efw)) %>% 
-  filter(clinicsite == "EVMS") %>% 
+  filter(a_sample == 1) %>% 
   mutate(drugs_new = factor(drugs_new, levels = c("No drugs", "Drugs")),
          alcohol_new = factor(alcohol_new, levels = c("No alcohol", "Alcohol")),
          smoking = factor(smoking, levels = c("Never smoked", "Smoked during 3 months before pregnancy")),

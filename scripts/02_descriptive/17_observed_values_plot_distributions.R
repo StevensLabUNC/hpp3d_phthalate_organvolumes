@@ -2,7 +2,8 @@ library(tidyverse)
 library(patchwork)
 
 data <- read.csv("derived_data\\cleaned_dataset.csv") %>% 
-  filter(visit %in% c(1, 4, 5, 7))
+  filter(visit %in% c(1, 4, 5, 7)) %>% 
+  filter(a_sample == 1)
 
 brain <- data %>% 
   ggplot(aes(x = ga_us/7, y = hpp3d_rot30_brain_1, shape = factor(visit), color = factor(visit))) +
