@@ -30,6 +30,7 @@ all: \
 	results/figures/06_trajectory/trajectory_4class_curves.png \
 	results/tables/05_trajectory/trajectory_group_table.html \
 	results/tables/05_trajectory/avg_measurments_by_class.csv \
+	results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv \
 	results/qaqc/brain30reliability.csv
 
 
@@ -202,6 +203,11 @@ derived_data/imputed_dataset.csv scripts/99_utils/config.R \
 results/models/03_trajectory/trajectory_summary_table.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/54_trajectory_class_missingness_patterns.R
 
+results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv: \
+scripts/06_trajectory/55_trajectory_fit_deterministic_exposure_models.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R \
+results/models/03_trajectory/trajectory_summary_table.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/55_trajectory_fit_deterministic_exposure_models.R
 
 ## QAQC
 results/qaqc/brain30reliability.csv: \
