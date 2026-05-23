@@ -9,6 +9,7 @@ all: \
 	results/figures/01_descriptive/organ_brain_volume_distribution.png \
 	results/figures/01_descriptive/biometric_ab_circumference_distribution.png \
 	results/figures/01_descriptive/observed_multipanel.png \
+	results/tables/01_descriptive/organ_biometric_correlations.csv \
 	results/figures/02_exposure/exposure_corr_pregnancy_average.png \
 	results/tables/02_exposure/table_exposure_distribution.html \
 	results/tables/02_exposure/table_exposure_lod.html \
@@ -95,6 +96,10 @@ scripts/02_descriptive/17_observed_values_plot_distributions.R \
 derived_data/cleaned_dataset.csv | dirs
 	$(RSCRIPT) scripts/02_descriptive/17_observed_values_plot_distributions.R
 
+results/tables/01_descriptive/organ_biometric_correlations.csv: \
+scripts/02_descriptive/18_organ_biometric_correlations.R \
+derived_data/cleaned_dataset.csv | dirs
+	$(RSCRIPT) scripts/02_descriptive/18_organ_biometric_correlations.R
 
 ## IMPUTATION
 derived_data/imputed_dataset.csv: \
