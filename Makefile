@@ -29,6 +29,7 @@ all: \
 	results/models/03_trajectory/trajectory_summary_table.csv \
 	results/figures/06_trajectory/trajectory_4class_curves.png \
 	results/tables/05_trajectory/trajectory_group_table.html \
+	results/tables/05_trajectory/avg_measurments_by_class.csv \
 	results/qaqc/brain30reliability.csv
 
 
@@ -194,6 +195,12 @@ scripts/06_trajectory/53_trajectory_association_outcomes.R \
 derived_data/imputed_dataset.csv scripts/99_utils/config.R \
 results/models/03_trajectory/trajectory_summary_table.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/53_trajectory_association_outcomes.R
+	
+results/tables/05_trajectory/avg_measurments_by_class.csv: \
+scripts/06_trajectory/54_trajectory_class_missingness_patterns.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R \
+results/models/03_trajectory/trajectory_summary_table.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/54_trajectory_class_missingness_patterns.R
 
 
 ## QAQC
