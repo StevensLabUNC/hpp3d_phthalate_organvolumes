@@ -33,6 +33,7 @@ all: \
 	results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv \
 	results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv \
 	results/figures/06_trajectory/forest_deterministic_class_odds_unadj.png \
+	results/figures/06_trajectory/forest_probabilistic_class_odds_unadj.png \
 	results/qaqc/brain30reliability.csv
 
 
@@ -221,6 +222,11 @@ results/figures/06_trajectory/forest_deterministic_class_odds_unadj.png: \
 scripts/06_trajectory/57_deterministic_plot_results.R \
 results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/57_deterministic_plot_results.R
+	
+results/figures/06_trajectory/forest_probabilistic_class_odds_unadj.png: \
+scripts/06_trajectory/58_probabilistic_plot_results.R \
+results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/58_probabilistic_plot_results.R
 	
 
 ## QAQC
