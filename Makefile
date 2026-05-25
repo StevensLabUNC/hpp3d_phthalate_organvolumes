@@ -32,6 +32,7 @@ all: \
 	results/tables/05_trajectory/avg_measurments_by_class.csv \
 	results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv \
 	results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv \
+	results/figures/06_trajectory/forest_deterministic_class_odds_unadj.png \
 	results/qaqc/brain30reliability.csv
 
 
@@ -215,6 +216,11 @@ scripts/06_trajectory/56_trajectory_fit_probabilistic_exposure_models.R \
 derived_data/imputed_dataset.csv scripts/99_utils/config.R \
 results/models/03_trajectory/trajectory_summary_table.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/56_trajectory_fit_probabilistic_exposure_models.R
+	
+results/figures/06_trajectory/forest_deterministic_class_odds_unadj.png: \
+scripts/06_trajectory/57_deterministic_plot_results.R \
+results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/57_deterministic_plot_results.R
 	
 
 ## QAQC
