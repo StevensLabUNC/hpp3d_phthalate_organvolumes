@@ -34,6 +34,7 @@ all: \
 	results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv \
 	results/figures/06_trajectory/forest_deterministic_class_odds_unadj.png \
 	results/figures/06_trajectory/forest_probabilistic_class_odds_unadj.png \
+	results/models/04_complete_case/complete_case_multichem_brain.csv \
 	results/qaqc/brain30reliability.csv
 
 
@@ -51,6 +52,7 @@ dirs:
 	mkdir -p results/models/01_multichemical/sex_interaction
 	mkdir -p results/models/02_singlechemical
 	mkdir -p results/models/03_trajectory/fits
+	mkdir -p results/models/04_complete_case
 	mkdir -p results/tables/01_descriptive
 	mkdir -p results/tables/02_exposure
 	mkdir -p results/tables/03_multichemical
@@ -233,6 +235,18 @@ results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv | dirs
 results/qaqc/brain30reliability.csv: \
 scripts/07_qaqc/61_qaqc_volume_reliability.R | dirs
 	$(RSCRIPT) scripts/07_qaqc/61_qaqc_volume_reliability.R
+
+
+## COMPLETE CASE
+derived_data/complete_brain.csv: \
+scripts/08_complete_case/71_filter_complete_cases.R \
+derived_data/cleaned_dataset.csv scripts/99_utils/config.R
+	$(RSCRIPT) scripts/08_complete_case/71_filter_complete_cases.R
+
+results/models/04_complete_case/complete_case_multichem_brain.csv: \
+scripts/08_complete_case/72_complete_case_multichem_fit.R \
+derived_data/complete_brain.csv scripts/99_utils/config.R
+	$(RSCRIPT) scripts/08_complete_case/72_complete_case_multichem_fit.R
 
 
 ## CLEANING
