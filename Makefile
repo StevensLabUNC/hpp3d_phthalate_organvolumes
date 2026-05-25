@@ -35,6 +35,7 @@ all: \
 	results/figures/06_trajectory/forest_deterministic_class_odds_unadj.png \
 	results/figures/06_trajectory/forest_probabilistic_class_odds_unadj.png \
 	results/models/04_complete_case/complete_case_multichem_brain.csv \
+	results/models/04_complete_case/complete_case_single_chemical_brain.csv \
 	results/qaqc/brain30reliability.csv
 
 
@@ -247,6 +248,11 @@ results/models/04_complete_case/complete_case_multichem_brain.csv: \
 scripts/08_complete_case/72_complete_case_multichem_fit.R \
 derived_data/complete_brain.csv scripts/99_utils/config.R
 	$(RSCRIPT) scripts/08_complete_case/72_complete_case_multichem_fit.R
+
+results/models/04_complete_case/complete_case_single_chemical_brain.csv: \
+scripts/08_complete_case/73_complete_case_singlechem_fit.R \
+derived_data/complete_brain.csv scripts/99_utils/config.R
+	$(RSCRIPT) scripts/08_complete_case/73_complete_case_singlechem_fit.R
 
 
 ## CLEANING
