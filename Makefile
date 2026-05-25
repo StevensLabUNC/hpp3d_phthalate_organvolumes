@@ -37,6 +37,7 @@ all: \
 	results/models/04_complete_case/complete_case_multichem_brain.csv \
 	results/models/04_complete_case/complete_case_single_chemical_brain.csv \
 	results/tables/06_complete_case/table_multichem_complete_case_results.html \
+	results/figures/07_complete_case/forest_allmodels_complete_case.png \
 	results/qaqc/brain30reliability.csv
 
 
@@ -49,6 +50,7 @@ dirs:
 	mkdir -p results/figures/04_multichemical
 	mkdir -p results/figures/05_singlechemical
 	mkdir -p results/figures/06_trajectory
+	mkdir -p results/figures/07_complete_case
 	mkdir -p results/models/01_multichemical/preg_average
 	mkdir -p results/models/01_multichemical/trimester1
 	mkdir -p results/models/01_multichemical/sex_interaction
@@ -261,6 +263,12 @@ scripts/08_complete_case/74_complete_case_make_tables.R \
 results/models/04_complete_case/complete_case_multichem_brain.csv \
 results/models/04_complete_case/complete_case_single_chemical_brain.csv
 	$(RSCRIPT) scripts/08_complete_case/74_complete_case_make_tables.R
+	
+results/figures/07_complete_case/forest_allmodels_complete_case.png: \
+scripts/08_complete_case/75_complete_case_all_models_plot_results.R \
+results/models/04_complete_case/complete_case_multichem_brain.csv \
+results/models/04_complete_case/complete_case_single_chemical_brain.csv
+	$(RSCRIPT) scripts/08_complete_case/75_complete_case_all_models_plot_results.R
 
 
 ## CLEANING
