@@ -26,7 +26,7 @@ liver_p <- ggplot(liver, aes(x = est, y = exp, shape = adjustment)) +
     unadj = "Unadjusted"),
     guide = guide_legend(reverse = TRUE)) 
 
-ggsave("results\\figures\\05_singlechemical\\forest_singlechem_liver.png", liver_p, width = 5, height = 8, dpi = 300)
+ggsave("results\\figures\\05_singlechemical\\forest_singlechem_liver.png", liver_p, width = 6, height = 8, dpi = 300)
 
 
 brain <- read.csv("results\\models\\02_singlechemical\\single_chemical_brain.csv") %>% 
@@ -53,7 +53,7 @@ brain_p <- ggplot(brain, aes(x = est, y = exp, shape = adjustment)) +
     unadj = "Unadjusted"),
     guide = guide_legend(reverse = TRUE)) 
 
-ggsave("results\\figures\\05_singlechemical\\forest_singlechem_brain.png", brain_p, width = 5, height = 8, dpi = 300)
+ggsave("results\\figures\\05_singlechemical\\forest_singlechem_brain.png", brain_p, width = 6, height = 8, dpi = 300)
 
 
 brain_liver <- read.csv("results\\models\\02_singlechemical\\single_chemical_brain_liver.csv") %>% 
@@ -80,7 +80,7 @@ brain_liver_p <- ggplot(brain_liver, aes(x = est, y = exp, shape = adjustment)) 
     unadj = "Unadjusted"),
     guide = guide_legend(reverse = TRUE)) 
 
-ggsave("results\\figures\\05_singlechemical\\forest_singlechem_brain_liver.png", brain_liver_p, width = 5, height = 8, dpi = 300)
+ggsave("results\\figures\\05_singlechemical\\forest_singlechem_brain_liver.png", brain_liver_p, width = 6, height = 8, dpi = 300)
 
 
 brain_efw <- read.csv("results\\models\\02_singlechemical\\single_chemical_brain_efw.csv") %>% 
@@ -107,7 +107,7 @@ brain_efw_p <- ggplot(brain_efw, aes(x = est, y = exp, shape = adjustment)) +
     unadj = "Unadjusted"),
     guide = guide_legend(reverse = TRUE)) 
 
-ggsave("results\\figures\\05_singlechemical\\forest_singlechem_brain_efw.png", brain_efw_p, width = 5, height = 8, dpi = 300)
+ggsave("results\\figures\\05_singlechemical\\forest_singlechem_brain_efw.png", brain_efw_p, width = 6, height = 8, dpi = 300)
 
 
 brain_femur <- read.csv("results\\models\\02_singlechemical\\single_chemical_brain_femur.csv") %>% 
@@ -134,7 +134,7 @@ brain_femur_p <- ggplot(brain_femur, aes(x = est, y = exp, shape = adjustment)) 
     unadj = "Unadjusted"),
     guide = guide_legend(reverse = TRUE)) 
 
-ggsave("results\\figures\\05_singlechemical\\forest_singlechem_brain_femur.png", brain_femur_p, width = 5, height = 8, dpi = 300)
+ggsave("results\\figures\\05_singlechemical\\forest_singlechem_brain_femur.png", brain_femur_p, width = 6, height = 8, dpi = 300)
 
 
 liver_efw <- read.csv("results\\models\\02_singlechemical\\single_chemical_liver_efw.csv") %>% 
@@ -161,7 +161,7 @@ liver_efw_p <- ggplot(liver_efw, aes(x = est, y = exp, shape = adjustment)) +
     unadj = "Unadjusted"),
     guide = guide_legend(reverse = TRUE)) 
 
-ggsave("results\\figures\\05_singlechemical\\forest_singlechem_liver_efw.png", liver_efw_p, width = 5, height = 8, dpi = 300)
+ggsave("results\\figures\\05_singlechemical\\forest_singlechem_liver_efw.png", liver_efw_p, width = 6, height = 8, dpi = 300)
 
 
 liver_femur <- read.csv("results\\models\\02_singlechemical\\single_chemical_liver_femur.csv") %>% 
@@ -188,4 +188,4 @@ liver_femur_p <- ggplot(liver_femur, aes(x = est, y = exp, shape = adjustment)) 
     unadj = "Unadjusted"),
     guide = guide_legend(reverse = TRUE)) 
 
-ggsave("results\\figures\\05_singlechemical\\forest_singlechem_liver_femur.png", liver_femur_p, width = 5, height = 8, dpi = 300)
+ggsave("results\\figures\\05_singlechemical\\forest_singlechem_liver_femur.png", liver_femur_p, width = 6, height = 8, dpi = 300)
