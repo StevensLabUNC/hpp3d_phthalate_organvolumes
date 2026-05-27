@@ -52,7 +52,7 @@ comp_results <- ggplot(tab1, aes(x = est, y = exp)) +
                brain_liver = "Brain:Liver Volume Ratio"))) +
   labs(title = "Complete Case Models, Single and Multi Chemical",
        subtitle = "Sample sizes: Brain n = 394; Liver n = 425; Brain:Liver n = 344",
-       x = "Percent change associated with one IQR increase in exposure (mixture)") +
+       x = "Percent change associated with doubling of exposure (mixture)") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev(levels(tab1$exp))) 
 

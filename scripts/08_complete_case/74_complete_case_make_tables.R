@@ -45,7 +45,7 @@ comp_table <- comp %>%
   text_transform(location = cells_stub(),
                  fn = function(x) paste0("&nbsp;&nbsp;&nbsp;", x)) %>% 
   fmt_markdown(columns = adjustment) %>% 
-  tab_source_note(source_note = "Point estimates for percent change associated simultaneous one IQR increase in exposure mixture and 95% CI.
+  tab_source_note(source_note = "Point estimates for percent change associated with doubling of exposure mixture and 95% CI.
                   Sample sizes: Brain n = 394; Liver n = 425; Brain:Liver n = 344")
 
 gtsave(comp_table, "results\\tables\\06_complete_case\\table_multichem_complete_case_results.html")
@@ -90,7 +90,7 @@ single_table <- res %>%
   text_transform(location = cells_stub(),
                  fn = function(x) paste0("&nbsp;&nbsp;&nbsp;", x)) %>% 
   fmt_markdown(columns = adjustment) %>% 
-  tab_source_note(source_note = "Point estimates for percent change associated simultaneous one IQR increase in exposure mixture and 95% CI.
+  tab_source_note(source_note = "Point estimates for percent change associated with doubling of exposure mixture and 95% CI.
                   Sample sizes: Brain n = 394; Liver n = 425; Brain:Liver n = 344")
 
 gtsave(single_table, "results\\tables\\06_complete_case\\table_singlechem_complete_case_results.html")

@@ -43,7 +43,7 @@ res_table <- res %>%
   text_transform(location = cells_stub(),
                  fn = function(x) paste0("&nbsp;&nbsp;&nbsp;", x)) %>% 
   fmt_markdown(columns = model) %>% 
-  tab_source_note(source_note = "Point estimates for odds of class membership vs Class 2 associated with one IQR increase in exposure (mixture) and 95% CI")
+  tab_source_note(source_note = "Point estimates for odds of class membership vs Class 2 associated with doubling of exposure (mixture) and 95% CI")
 
 gtsave(res_table, "results\\tables\\05_trajectory\\trajectory_odds_deterministic_results.html")
 
@@ -86,6 +86,6 @@ res_table_p <- res_p %>%
   text_transform(location = cells_stub(),
                  fn = function(x) paste0("&nbsp;&nbsp;&nbsp;", x)) %>% 
   fmt_markdown(columns = model) %>% 
-  tab_source_note(source_note = "Point estimates for odds of class membership vs Class 2 associated with one IQR increase in exposure (mixture) and 95% CI")
+  tab_source_note(source_note = "Point estimates for odds of class membership vs Class 2 associated with doubling of exposure (mixture) and 95% CI")
 
 gtsave(res_table_p, "results\\tables\\05_trajectory\\trajectory_odds_probabilistic_results.html")
