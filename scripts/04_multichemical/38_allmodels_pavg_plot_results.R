@@ -57,7 +57,7 @@ pa_volume_results <- ggplot(tab1, aes(x = est, y = exp)) +
                brain = "Brain Volume",
                brain_liver = "Brain:Liver Volume Ratio"))) +
   labs(title = "Pregnancy-Average Exposure Models, Single and Multi Chemical",
-       x = "Percent change associated with doubling of exposure (mixture)") +
+       x = "Percent change associated with simultaneous one IQR increase in exposure mixture") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev(levels(tab1$exp))) 
 
@@ -132,7 +132,7 @@ pa_bio_results <- ggplot(tab2, aes(x = est, y = exp)) +
                liver_efw = "Liver:EFW Ratio",
                liver_femur = "Liver:Femur Ratio"))) +
   labs(title = "Pregnancy-Average Exposure Models, Single and Multi Chemical",
-       x = "Percent change associated with doubling of exposure (mixture)") +
+       x = "Percent change associated with simultaneous one IQR increase in exposure mixture") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev(levels(tab2$exp))) 
 

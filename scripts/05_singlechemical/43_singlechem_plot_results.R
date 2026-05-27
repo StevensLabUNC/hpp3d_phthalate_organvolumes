@@ -17,7 +17,7 @@ liver_p <- ggplot(liver, aes(x = est, y = exp, shape = adjustment)) +
              size = 2) +
   labs(title = "Pregnancy-Average Exposure\nSingle Chemical Models",
        subtitle = "Liver Volume",
-       x = "Percent change associated with doubling of exposure mixture",
+       x = "Percent change associated with one IQR increase in exposure biomarker",
        shape = "Model") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev) +
@@ -44,7 +44,7 @@ brain_p <- ggplot(brain, aes(x = est, y = exp, shape = adjustment)) +
              size = 2) +
   labs(title = "Pregnancy-Average Exposure\nSingle Chemical Models",
        subtitle = "Brain Volume",
-       x = "Percent change associated with doubling of exposure mixture",
+       x = "Percent change associated with one IQR increase in exposure biomarker",
        shape = "Model") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev) +
@@ -71,7 +71,7 @@ brain_liver_p <- ggplot(brain_liver, aes(x = est, y = exp, shape = adjustment)) 
              size = 2) +
   labs(title = "Pregnancy-Average Exposure\nSingle Chemical Models",
        subtitle = "Brain:Liver Volume Ratio",
-       x = "Percent change associated with doubling of exposure mixture",
+       x = "Percent change associated with one IQR increase in exposure biomarker",
        shape = "Model") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev) +
@@ -98,7 +98,7 @@ brain_efw_p <- ggplot(brain_efw, aes(x = est, y = exp, shape = adjustment)) +
              size = 2) +
   labs(title = "Pregnancy-Average Exposure\nSingle Chemical Models",
        subtitle = "Brain:EFW Ratio",
-       x = "Percent change associated with doubling of exposure mixture",
+       x = "Percent change associated with one IQR increase in exposure biomarker",
        shape = "Model") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev) +
@@ -125,7 +125,7 @@ brain_femur_p <- ggplot(brain_femur, aes(x = est, y = exp, shape = adjustment)) 
              size = 2) +
   labs(title = "Pregnancy-Average Exposure\nSingle Chemical Models",
        subtitle = "Brain:Femur Ratio",
-       x = "Percent change associated with doubling of exposure mixture",
+       x = "Percent change associated with one IQR increase in exposure biomarker",
        shape = "Model") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev) +
@@ -152,7 +152,7 @@ liver_efw_p <- ggplot(liver_efw, aes(x = est, y = exp, shape = adjustment)) +
              size = 2) +
   labs(title = "Pregnancy-Average Exposure\nSingle Chemical Models",
        subtitle = "Liver:EFW Ratio",
-       x = "Percent change associated with doubling of exposure mixture",
+       x = "Percent change associated with one IQR increase in exposure biomarker",
        shape = "Model") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev) +
@@ -179,7 +179,7 @@ liver_femur_p <- ggplot(liver_femur, aes(x = est, y = exp, shape = adjustment)) 
              size = 2) +
   labs(title = "Pregnancy-Average Exposure\nSingle Chemical Models",
        subtitle = "Liver:Femur Ratio",
-       x = "Percent change associated with doubling of exposure mixture",
+       x = "Percent change associated with one IQR increase in exposure biomarker",
        shape = "Model") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev) +

@@ -28,7 +28,7 @@ t1_volume_results <- ggplot(tab1, aes(x = est, y = exposure, shape = adjustment)
                brain = "Brain Volume",
                brain_liver = "Brain:Liver Volume Ratio"))) +
   labs(title = "Early Pregnancy Exposure Mixture Models",
-       x = "Percent change associated with doubling of exposure mixture",
+       x = "Percent change associated with simultaneous one IQR increase in exposure mixture",
        shape = "Model") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(labels = c(
@@ -75,7 +75,7 @@ t1_bio_results <- ggplot(tab2, aes(x = est, y = exposure, shape = adjustment)) +
                liver_efw = "Liver:EFW Ratio",
                liver_femur = "Liver:Femur Ratio"))) +
   labs(title = "Early Pregnancy Exposure Mixture Models",
-       x = "Percent change associated with doubling of exposure mixture",
+       x = "Percent change associated with simultaneous one IQR increase in exposure mixture",
        shape = "Model") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(labels = c(
