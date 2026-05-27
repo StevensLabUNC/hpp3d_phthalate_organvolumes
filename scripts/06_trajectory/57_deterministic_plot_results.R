@@ -23,7 +23,7 @@ unadj_results <- ggplot(unadj, aes(x = OR, y = exp)) +
              size = 2) +
   facet_wrap(~ comparison, ncol = 3) +
   labs(title = "Latent Class Membership Odds, Unadjusted Deterministic Model, Single and Multi Chemical",
-       x = "Odds Ratio of Class Membership") +
+       x = "Odds Ratio of Class Membership Associated With One IQR Increase in Exposure (Mixture)") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev(levels(unadj$exp))) +
   coord_transform(x = "log") + 
@@ -50,7 +50,7 @@ adj_results <- ggplot(adj, aes(x = OR, y = exp)) +
              size = 2) +
   facet_wrap(~ comparison, ncol = 3) +
   labs(title = "Latent Class Membership Odds, Adjusted Deterministic Model, Single and Multi Chemical",
-       x = "Odds Ratio of Class Membership") +
+       x = "Odds Ratio of Class Membership Associated With One IQR Increase in Exposure (Mixture)") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev(levels(unadj$exp))) +
   coord_transform(x = "log") + 
