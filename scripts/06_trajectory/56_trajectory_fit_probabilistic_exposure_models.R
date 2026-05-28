@@ -135,7 +135,7 @@ fit_multinom_prob_group <- function(data, exposure_vars, covariates = NULL,
 }
 
 lmw_unadj <- fit_multinom_prob_group(data = data,
-                                     exposure_vars = preg_iqr_lmw,
+                                     exposure_vars = preg_log_lmw,
                                      covariates = NULL,
                                      group_name = "LMW Phthalates",
                                      model_name = "Unadjusted")
@@ -143,7 +143,7 @@ lmw_unadj <- fit_multinom_prob_group(data = data,
 write.csv(lmw_unadj, "results\\models\\03_trajectory\\probabilistic_models\\class_lmw_unadj.csv", row.names = FALSE)
 
 lmw_adj <- fit_multinom_prob_group(data = data,
-                                   exposure_vars = preg_iqr_lmw,
+                                   exposure_vars = preg_log_lmw,
                                    covariates = adj_vars,
                                    group_name = "LMW Phthalates",
                                    model_name = "Adjusted")
@@ -151,7 +151,7 @@ lmw_adj <- fit_multinom_prob_group(data = data,
 write.csv(lmw_adj, "results\\models\\03_trajectory\\probabilistic_models\\class_lmw_adj.csv", row.names = FALSE)
 
 hmw_unadj <- fit_multinom_prob_group(data = data,
-                                     exposure_vars = preg_iqr_hmw,
+                                     exposure_vars = preg_log_hmw,
                                      covariates = NULL,
                                      group_name = "HMW Phthalates",
                                      model_name = "Unadjusted")
@@ -159,7 +159,7 @@ hmw_unadj <- fit_multinom_prob_group(data = data,
 write.csv(hmw_unadj, "results\\models\\03_trajectory\\probabilistic_models\\class_hmw_unadj.csv", row.names = FALSE)
 
 hmw_adj <- fit_multinom_prob_group(data = data,
-                                   exposure_vars = preg_iqr_hmw,
+                                   exposure_vars = preg_log_hmw,
                                    covariates = adj_vars,
                                    group_name = "HMW Phthalates",
                                    model_name = "Adjusted")
@@ -167,7 +167,7 @@ hmw_adj <- fit_multinom_prob_group(data = data,
 write.csv(hmw_adj, "results\\models\\03_trajectory\\probabilistic_models\\class_hmw_adj.csv", row.names = FALSE)
 
 rep_unadj <- fit_multinom_prob_group(data = data,
-                                     exposure_vars = preg_iqr_rep,
+                                     exposure_vars = preg_log_rep,
                                      covariates = NULL,
                                      group_name = "Replacements",
                                      model_name = "Unadjusted")
@@ -175,7 +175,7 @@ rep_unadj <- fit_multinom_prob_group(data = data,
 write.csv(rep_unadj, "results\\models\\03_trajectory\\probabilistic_models\\class_rep_unadj.csv", row.names = FALSE)
 
 rep_adj <- fit_multinom_prob_group(data = data,
-                                   exposure_vars = preg_iqr_rep,
+                                   exposure_vars = preg_log_rep,
                                    covariates = adj_vars,
                                    group_name = "Replacements",
                                    model_name = "Adjusted")

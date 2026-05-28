@@ -82,14 +82,14 @@ qgcompmod.fit.int <- function(out, covs, exps, mod.description, data){
 run_outcome_models <- function(outcome, label){
   
   ## Run models - Preg Average exposure
-  unadj.lmw <- qgcompmod.fit.int(outcome, sexint.unadj.cov, preg_iqr_lmw, paste("Unadjusted model for LMWP,", outcome), imp_data)
-  adj.lmw   <- qgcompmod.fit.int(outcome, cov, preg_iqr_lmw, paste("Adjusted model for LMWP,", outcome), imp_data)
+  unadj.lmw <- qgcompmod.fit.int(outcome, sexint.unadj.cov, preg_log_lmw, paste("Unadjusted model for LMWP,", outcome), imp_data)
+  adj.lmw   <- qgcompmod.fit.int(outcome, cov, preg_log_lmw, paste("Adjusted model for LMWP,", outcome), imp_data)
   
-  unadj.hmw <- qgcompmod.fit.int(outcome, sexint.unadj.cov, preg_iqr_hmw, paste("Unadjusted model for HMWP,", outcome), imp_data)
-  adj.hmw   <- qgcompmod.fit.int(outcome, cov, preg_iqr_hmw, paste("Adjusted model for HMWP,", outcome), imp_data)
+  unadj.hmw <- qgcompmod.fit.int(outcome, sexint.unadj.cov, preg_log_hmw, paste("Unadjusted model for HMWP,", outcome), imp_data)
+  adj.hmw   <- qgcompmod.fit.int(outcome, cov, preg_log_hmw, paste("Adjusted model for HMWP,", outcome), imp_data)
   
-  unadj.rep <- qgcompmod.fit.int(outcome, sexint.unadj.cov, preg_iqr_rep, paste("Unadjusted model for replacements,", outcome), imp_data)
-  adj.rep   <- qgcompmod.fit.int(outcome, cov, preg_iqr_rep, paste("Adjusted model for replacements,", outcome), imp_data)
+  unadj.rep <- qgcompmod.fit.int(outcome, sexint.unadj.cov, preg_log_rep, paste("Unadjusted model for replacements,", outcome), imp_data)
+  adj.rep   <- qgcompmod.fit.int(outcome, cov, preg_log_rep, paste("Adjusted model for replacements,", outcome), imp_data)
   
   ## Combine results
   combine.results <- rbind(unadj.lmw, adj.lmw, 

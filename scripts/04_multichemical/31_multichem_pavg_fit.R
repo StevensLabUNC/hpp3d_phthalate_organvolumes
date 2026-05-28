@@ -65,14 +65,14 @@ qgcompmod.fit <- function(out, covs, exps, mod.description){
 run_outcome_models <- function(outcome, label){
 
   ## Run models - Preg Average exposure
-  unadj.lmw <- qgcompmod.fit(outcome, unadj.cov, preg_iqr_lmw, paste("Unadjusted model for LMWP,", label))
-  adj.lmw   <- qgcompmod.fit(outcome, cov, preg_iqr_lmw, paste("Adjusted model for LMWP,", label))
+  unadj.lmw <- qgcompmod.fit(outcome, unadj.cov, preg_log_lmw, paste("Unadjusted model for LMWP,", label))
+  adj.lmw   <- qgcompmod.fit(outcome, cov, preg_log_lmw, paste("Adjusted model for LMWP,", label))
   
-  unadj.hmw <- qgcompmod.fit(outcome, unadj.cov, preg_iqr_hmw, paste("Unadjusted model for HMWP,", label))
-  adj.hmw   <- qgcompmod.fit(outcome, cov, preg_iqr_hmw, paste("Adjusted model for HMWP,", label))
+  unadj.hmw <- qgcompmod.fit(outcome, unadj.cov, preg_log_hmw, paste("Unadjusted model for HMWP,", label))
+  adj.hmw   <- qgcompmod.fit(outcome, cov, preg_log_hmw, paste("Adjusted model for HMWP,", label))
   
-  unadj.rep <- qgcompmod.fit(outcome, unadj.cov, preg_iqr_rep, paste("Unadjusted model for replacements,", label))
-  adj.rep   <- qgcompmod.fit(outcome, cov, preg_iqr_rep, paste("Adjusted model for replacements,", label))
+  unadj.rep <- qgcompmod.fit(outcome, unadj.cov, preg_log_rep, paste("Unadjusted model for replacements,", label))
+  adj.rep   <- qgcompmod.fit(outcome, cov, preg_log_rep, paste("Adjusted model for replacements,", label))
   
   ## Combine results
   combine.results <- rbind(unadj.lmw, adj.lmw,
@@ -91,4 +91,3 @@ run_outcome_models("log_brain_efw", "brain_efw")
 run_outcome_models("log_liver_femur", "liver_femur")
 run_outcome_models("log_brain_femur", "brain_femur")
 run_outcome_models("log_brain_liver", "brain_liver")
-

@@ -22,7 +22,7 @@ data <- read.csv("derived_data\\cleaned_dataset.csv") %>%
          LGA = factor(LGA, levels = c("0", "1"))) %>% 
   select(Record, visit, ga_us, ga_sq,
          log_brain, log_liver,
-         all_of(c(preg_iqr_lmw, preg_iqr_hmw, preg_iqr_rep)),
+         all_of(c(preg_log_lmw, preg_log_hmw, preg_log_rep)),
          all_of(cov)) %>% 
   mutate(brain_liver = (2**log_brain)/(2**log_liver))
 

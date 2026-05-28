@@ -67,14 +67,14 @@ qgcompmod.fit.t1 <- function(out, covs, exps, mod.description){
 run_outcome_models.t1 <- function(outcome, label){
   
   ## Run models - Preg Average exposure
-  unadj.lmw <- qgcompmod.fit.t1(outcome, unadj.cov, tri1_iqr_lmw, paste("Unadjusted model for LMWP,", label))
-  adj.lmw   <- qgcompmod.fit.t1(outcome, cov, tri1_iqr_lmw, paste("Adjusted model for LMWP,", label))
+  unadj.lmw <- qgcompmod.fit.t1(outcome, unadj.cov, tri1_log_lmw, paste("Unadjusted model for LMWP,", label))
+  adj.lmw   <- qgcompmod.fit.t1(outcome, cov, tri1_log_lmw, paste("Adjusted model for LMWP,", label))
   
-  unadj.hmw <- qgcompmod.fit.t1(outcome, unadj.cov, tri1_iqr_hmw, paste("Unadjusted model for HMWP,", label))
-  adj.hmw   <- qgcompmod.fit.t1(outcome, cov, tri1_iqr_hmw, paste("Adjusted model for HMWP,", label))
+  unadj.hmw <- qgcompmod.fit.t1(outcome, unadj.cov, tri1_log_hmw, paste("Unadjusted model for HMWP,", label))
+  adj.hmw   <- qgcompmod.fit.t1(outcome, cov, tri1_log_hmw, paste("Adjusted model for HMWP,", label))
   
-  unadj.rep <- qgcompmod.fit.t1(outcome, unadj.cov, tri1_iqr_rep, paste("Unadjusted model for replacements,", label))
-  adj.rep   <- qgcompmod.fit.t1(outcome, cov, tri1_iqr_rep, paste("Adjusted model for replacements,", label))
+  unadj.rep <- qgcompmod.fit.t1(outcome, unadj.cov, tri1_log_rep, paste("Unadjusted model for replacements,", label))
+  adj.rep   <- qgcompmod.fit.t1(outcome, cov, tri1_log_rep, paste("Adjusted model for replacements,", label))
   
   ## Combine results
   combine.results <- rbind(unadj.lmw, adj.lmw,

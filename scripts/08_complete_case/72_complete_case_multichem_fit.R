@@ -44,11 +44,11 @@ qgcompmod.fit <- function(data, out, covs, exps, mod.description){
 run_outcome_models <- function(data, outcome, label){
   
   ## Run models - Preg Average exposure
-  adj.lmw   <- qgcompmod.fit(data, outcome, cov, preg_iqr_lmw, paste("Adjusted model for LMWP,", label))
+  adj.lmw   <- qgcompmod.fit(data, outcome, cov, preg_log_lmw, paste("Adjusted model for LMWP,", label))
   
-  adj.hmw   <- qgcompmod.fit(data, outcome, cov, preg_iqr_hmw, paste("Adjusted model for HMWP,", label))
+  adj.hmw   <- qgcompmod.fit(data, outcome, cov, preg_log_hmw, paste("Adjusted model for HMWP,", label))
   
-  adj.rep   <- qgcompmod.fit(data, outcome, cov, preg_iqr_rep, paste("Adjusted model for replacements,", label))
+  adj.rep   <- qgcompmod.fit(data, outcome, cov, preg_log_rep, paste("Adjusted model for replacements,", label))
   
   ## Combine results
   combine.results <- rbind(adj.lmw, adj.hmw, adj.rep)

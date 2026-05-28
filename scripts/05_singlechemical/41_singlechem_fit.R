@@ -42,7 +42,7 @@ imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>%
   as.mids()
 
 
-explist_iqr <- c(preg_iqr_lmw, preg_iqr_hmw, preg_iqr_rep)
+explist_log <- c(preg_log_lmw, preg_log_hmw, preg_log_rep)
 
 
 calculate_results <- function(gee_fit, digits, outcome) {
@@ -79,35 +79,35 @@ geemod.fit <- function(out, covs, exp, mod.description) {
 run_outcome_models <- function(outcome, label){
   
   ## Run models - Preg Average exposure
-  unadj.mep <- geemod.fit(outcome, unadj.cov, "iqr_preg_mep", paste("Unadjusted model for MEP,", label))
-  adj.mep   <- geemod.fit(outcome, cov, "iqr_preg_mep", paste("Adjusted model for MEP,", label))
+  unadj.mep <- geemod.fit(outcome, unadj.cov, "log_preg_mep", paste("Unadjusted model for MEP,", label))
+  adj.mep   <- geemod.fit(outcome, cov, "log_preg_mep", paste("Adjusted model for MEP,", label))
   
-  unadj.dnbp <- geemod.fit(outcome, unadj.cov, "iqr_preg_dnbp", paste("Unadjusted model for DNBP,", label))
-  adj.dnbp   <- geemod.fit(outcome, cov, "iqr_preg_dnbp", paste("Adjusted model for DNBP,", label))
+  unadj.dnbp <- geemod.fit(outcome, unadj.cov, "log_preg_dnbp", paste("Unadjusted model for DNBP,", label))
+  adj.dnbp   <- geemod.fit(outcome, cov, "log_preg_dnbp", paste("Adjusted model for DNBP,", label))
   
-  unadj.dibp <- geemod.fit(outcome, unadj.cov, "iqr_preg_dibp", paste("Unadjusted model for DIBP,", label))
-  adj.dibp   <- geemod.fit(outcome, cov, "iqr_preg_dibp", paste("Adjusted model for DIBP,", label))
+  unadj.dibp <- geemod.fit(outcome, unadj.cov, "log_preg_dibp", paste("Unadjusted model for DIBP,", label))
+  adj.dibp   <- geemod.fit(outcome, cov, "log_preg_dibp", paste("Adjusted model for DIBP,", label))
   
-  unadj.mbzp <- geemod.fit(outcome, unadj.cov, "iqr_preg_mbzp", paste("Unadjusted model for MBZP,", label))
-  adj.mbzp   <- geemod.fit(outcome, cov, "iqr_preg_mbzp", paste("Adjusted model for MBZP,", label))
+  unadj.mbzp <- geemod.fit(outcome, unadj.cov, "log_preg_mbzp", paste("Unadjusted model for MBZP,", label))
+  adj.mbzp   <- geemod.fit(outcome, cov, "log_preg_mbzp", paste("Adjusted model for MBZP,", label))
   
-  unadj.mcpp <- geemod.fit(outcome, unadj.cov, "iqr_preg_mcpp", paste("Unadjusted model for MCPP,", label))
-  adj.mcpp   <- geemod.fit(outcome, cov, "iqr_preg_mcpp", paste("Adjusted model for MCPP,", label))
+  unadj.mcpp <- geemod.fit(outcome, unadj.cov, "log_preg_mcpp", paste("Unadjusted model for MCPP,", label))
+  adj.mcpp   <- geemod.fit(outcome, cov, "log_preg_mcpp", paste("Adjusted model for MCPP,", label))
   
-  unadj.dehp <- geemod.fit(outcome, unadj.cov, "iqr_preg_dehp", paste("Unadjusted model for DEHP,", label))
-  adj.dehp   <- geemod.fit(outcome, cov, "iqr_preg_dehp", paste("Adjusted model for DEHP,", label))
+  unadj.dehp <- geemod.fit(outcome, unadj.cov, "log_preg_dehp", paste("Unadjusted model for DEHP,", label))
+  adj.dehp   <- geemod.fit(outcome, cov, "log_preg_dehp", paste("Adjusted model for DEHP,", label))
   
-  unadj.dinp <- geemod.fit(outcome, unadj.cov, "iqr_preg_dinp", paste("Unadjusted model for DINP,", label))
-  adj.dinp   <- geemod.fit(outcome, cov, "iqr_preg_dinp", paste("Adjusted model for DINP,", label))
+  unadj.dinp <- geemod.fit(outcome, unadj.cov, "log_preg_dinp", paste("Unadjusted model for DINP,", label))
+  adj.dinp   <- geemod.fit(outcome, cov, "log_preg_dinp", paste("Adjusted model for DINP,", label))
   
-  unadj.mcnp <- geemod.fit(outcome, unadj.cov, "iqr_preg_mcnp", paste("Unadjusted model for MCNP,", label))
-  adj.mcnp   <- geemod.fit(outcome, cov, "iqr_preg_mcnp", paste("Adjusted model for MCNP,", label))
+  unadj.mcnp <- geemod.fit(outcome, unadj.cov, "log_preg_mcnp", paste("Unadjusted model for MCNP,", label))
+  adj.mcnp   <- geemod.fit(outcome, cov, "log_preg_mcnp", paste("Adjusted model for MCNP,", label))
   
-  unadj.dehtp <- geemod.fit(outcome, unadj.cov, "iqr_preg_dehtp", paste("Unadjusted model for DEHTP,", label))
-  adj.dehtp   <- geemod.fit(outcome, cov, "iqr_preg_dehtp", paste("Adjusted model for DEHTP,", label))
+  unadj.dehtp <- geemod.fit(outcome, unadj.cov, "log_preg_dehtp", paste("Unadjusted model for DEHTP,", label))
+  adj.dehtp   <- geemod.fit(outcome, cov, "log_preg_dehtp", paste("Adjusted model for DEHTP,", label))
   
-  unadj.dinch <- geemod.fit(outcome, unadj.cov, "iqr_preg_dinch", paste("Unadjusted model for DINCH,", label))
-  adj.dinch   <- geemod.fit(outcome, cov, "iqr_preg_dinch", paste("Adjusted model for DINCH,", label))
+  unadj.dinch <- geemod.fit(outcome, unadj.cov, "log_preg_dinch", paste("Unadjusted model for DINCH,", label))
+  adj.dinch   <- geemod.fit(outcome, cov, "log_preg_dinch", paste("Adjusted model for DINCH,", label))
                            
   
   ## Combine results

@@ -39,6 +39,8 @@ all: \
 	results/models/04_complete_case/complete_case_single_chemical_brain.csv \
 	results/tables/06_complete_case/table_multichem_complete_case_results.html \
 	results/figures/07_complete_case/forest_allmodels_complete_case.png \
+	results/models/05_mixture_interaction/mix_interaction_liver_hmw_lmw.csv \
+	results/tables/07_mixture_interaction/table_mixture_interaction.html \
 	results/qaqc/brain30reliability.csv
 
 
@@ -58,12 +60,14 @@ dirs:
 	mkdir -p results/models/02_singlechemical
 	mkdir -p results/models/03_trajectory/fits
 	mkdir -p results/models/04_complete_case
+	mkdir -p results/models/05_mixture_interaction
 	mkdir -p results/tables/01_descriptive
 	mkdir -p results/tables/02_exposure
 	mkdir -p results/tables/03_multichemical
 	mkdir -p results/tables/04_singlechemical
 	mkdir -p results/tables/05_trajectory
 	mkdir -p results/tables/06_complete_case
+	mkdir -p results/tables/07_mixture_interaction
 	mkdir -p results/qaqc
 
 
@@ -276,6 +280,18 @@ scripts/08_complete_case/75_complete_case_all_models_plot_results.R \
 results/models/04_complete_case/complete_case_multichem_brain.csv \
 results/models/04_complete_case/complete_case_single_chemical_brain.csv  | dirs
 	$(RSCRIPT) scripts/08_complete_case/75_complete_case_all_models_plot_results.R
+
+
+## MIXTURE INTERACTION
+results/models/05_mixture_interaction/mix_interaction_liver_hmw_lmw.csv: \
+scripts/09_mixture_interaction/81_mixture_interaction_fit.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R | dirs
+	$(RSCRIPT) scripts/09_mixture_interaction/81_mixture_interaction_fit.R
+	
+results/tables/07_mixture_interaction/table_mixture_interaction.html: \
+scripts/09_mixture_interaction/82_mixture_interaction_make_table.R \
+results/models/05_mixture_interaction/mix_interaction_liver_hmw_lmw.csv | dirs
+	$(RSCRIPT) scripts/09_mixture_interaction/82_mixture_interaction_make_table.R
 
 
 ## CLEANING
