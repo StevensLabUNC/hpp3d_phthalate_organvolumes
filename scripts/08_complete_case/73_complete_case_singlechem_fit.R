@@ -73,4 +73,4 @@ run_outcome_models <- function(data, outcome, label){
 
 run_outcome_models(comp_brain, "log_brain", "brain")
 run_outcome_models(comp_liver, "log_liver", "liver")
-run_outcome_models(comp_brain_liver, "brain_liver", "brain_liver")
+run_outcome_models(comp_brain_liver, "log_brain_liver", "brain_liver")

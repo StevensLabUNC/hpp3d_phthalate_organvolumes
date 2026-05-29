@@ -24,16 +24,16 @@ data <- read.csv("derived_data\\cleaned_dataset.csv") %>%
          log_brain, log_liver,
          all_of(c(preg_log_lmw, preg_log_hmw, preg_log_rep)),
          all_of(cov)) %>% 
-  mutate(brain_liver = (2**log_brain)/(2**log_liver))
+  mutate(log_brain_liver = log2((2**log_brain)/(2**log_liver)))
 
 comp_brain <- data %>% 
-  select(-c(log_liver, brain_liver)) %>% 
+  select(-c(log_liver, log_brain_liver)) %>% 
   filter(complete.cases(.))
 
 write.csv(comp_brain, "derived_data\\complete_brain.csv", row.names = FALSE)
 
 comp_liver <- data %>% 
-  select(-c(log_brain, brain_liver)) %>% 
+  select(-c(log_brain, log_brain_liver)) %>% 
   filter(complete.cases(.))
 
 write.csv(comp_liver, "derived_data\\complete_liver.csv", row.names = FALSE)
