@@ -130,20 +130,20 @@ write.csv(liver_lmw, "results\\models\\05_mixture_interaction\\mix_interaction_l
 liver_rep <- run_models("log_liver", preg_log_hmw, preg_log_rep, imp_data)
 write.csv(liver_rep, "results\\models\\05_mixture_interaction\\mix_interaction_liver_hmw_rep.csv", row.names = FALSE)
 
-brain_liver_lmw <- run_models("brain_liver", preg_log_hmw, preg_log_lmw, imp_data)
+brain_liver_lmw <- run_models("log_brain_liver", preg_log_hmw, preg_log_lmw, imp_data)
 write.csv(brain_liver_lmw, "results\\models\\05_mixture_interaction\\mix_interaction_brain_liver_hmw_lmw.csv", row.names = FALSE)
 
-brain_liver_rep <- run_models("brain_liver", preg_log_hmw, preg_log_rep, imp_data)
+brain_liver_rep <- run_models("log_brain_liver", preg_log_hmw, preg_log_rep, imp_data)
 write.csv(brain_liver_rep, "results\\models\\05_mixture_interaction\\mix_interaction_brain_liver_hmw_rep.csv", row.names = FALSE)
 
-liver_efw_lmw <- run_models("liver_efw", preg_log_hmw, preg_log_lmw, imp_data)
+liver_efw_lmw <- run_models("log_liver_efw", preg_log_hmw, preg_log_lmw, imp_data)
 write.csv(liver_efw_lmw, "results\\models\\05_mixture_interaction\\mix_interaction_liver_efw_hmw_lmw.csv", row.names = FALSE)
 
-liver_efw_rep <- run_models("liver_efw", preg_log_hmw, preg_log_rep, imp_data)
+liver_efw_rep <- run_models("log_liver_efw", preg_log_hmw, preg_log_rep, imp_data)
 write.csv(liver_efw_rep, "results\\models\\05_mixture_interaction\\mix_interaction_liver_efw_hmw_rep.csv", row.names = FALSE)
 
-liver_femur_lmw <- run_models("liver_femur", preg_log_hmw, preg_log_lmw, imp_data)
+liver_femur_lmw <- run_models("log_liver_femur", preg_log_hmw, preg_log_lmw, imp_data)
 write.csv(liver_femur_lmw, "results\\models\\05_mixture_interaction\\mix_interaction_liver_femur_hmw_lmw.csv", row.names = FALSE)
 
-liver_femur_rep <- run_models("liver_femur", preg_log_hmw, preg_log_rep, imp_data)
+liver_femur_rep <- run_models("log_liver_femur", preg_log_hmw, preg_log_rep, imp_data)
 write.csv(liver_femur_rep, "results\\models\\05_mixture_interaction\\mix_interaction_liver_femur_hmw_rep.csv", row.names = FALSE)
