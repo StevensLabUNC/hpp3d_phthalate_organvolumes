@@ -6,6 +6,7 @@ library(mice)
 library(mitools)
 
 set.seed(13)
+qgcomp_seed <- 13
 
 source("scripts\\99_utils\\config.R")
 
@@ -48,8 +49,15 @@ imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>%
 # Function for pooling results
 pool_qgcomp_mi <- function(fit_list, conf_level = 0.95){
   
-  coef_mat <- do.call(rbind, lapply(fit_list$analyses, function(x) x$coefs))
-  se_mat <- do.call(rbind, lapply(fit_list$analyses, function(x) x$std.err))
+  coef_names <- names(coef(fit_list$analyses[[1]]))
+  
+  coef_mat <- do.call(rbind, lapply(fit_list$analyses, function(x) {
+    coef(x)[coef_names]
+  }))
+  
+  se_mat <- do.call(rbind, lapply(fit_list$analyses, function(x) {
+    sqrt(diag(vcov(x)[coef_names, coef_names, drop = FALSE]))
+  }))
   
   m <- length(fit_list$analyses)
   
@@ -86,7 +94,7 @@ qgcompmod.fit.int <- function(out, covs, exps1, exps2, mix1_name, mix2_name, out
   qg.fit.imp <- list(
     analyses = lapply(1:10, function(x) {
       dat <- data[data$.imp == x, ]
-      qgcomp.glm.multi.boot(f = qgformula,
+      qgcomp.glm.multi(f = qgformula,
                             data = dat,
                             mix1 = exps1,
                             mix2 = exps2,
@@ -94,7 +102,8 @@ qgcompmod.fit.int <- function(out, covs, exps1, exps2, mix1_name, mix2_name, out
                             id = "Record",
                             q = NULL,
                             centering = "median",
-                            B = 200)
+                            B = 200,
+                            seed = qgcomp_seed + x - 1)
     })
   )
   
