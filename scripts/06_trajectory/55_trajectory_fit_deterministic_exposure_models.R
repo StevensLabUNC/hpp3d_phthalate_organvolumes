@@ -27,7 +27,7 @@ ind_data <- imp_data %>%
   ungroup()
 
 data <- merge(ind_data, post, all.x = TRUE, by = "Record") %>% 
-  mutate(class = factor(class, levels = c(2, 1, 3, 4)))
+  mutate(class = factor(class, levels = c(3, 2, 4, 1)))
 
 
 fit_multinom_group <- function(data, exposure_vars, covariates = NULL,
@@ -58,7 +58,7 @@ fit_multinom_group <- function(data, exposure_vars, covariates = NULL,
         tibble(
           group = group_name,
           model = model_name,
-          comparison = paste0("Class ", cls, " vs Class 2"),
+          comparison = paste0("Class ", cls, " vs Class 3"),
           term = v,
           contrast_type = "Individual biomarker",
           log_or = beta,
@@ -88,7 +88,7 @@ fit_multinom_group <- function(data, exposure_vars, covariates = NULL,
       tibble(
         group = group_name,
         model = model_name,
-        comparison = paste0("Class ", cls, " vs Class 2"),
+        comparison = paste0("Class ", cls, " vs Class 3"),
         term = paste(exposure_vars, collapse = " + "),
         contrast_type = "Simultaneous mixture increase",
         log_or = beta_mix,

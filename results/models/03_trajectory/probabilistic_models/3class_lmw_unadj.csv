@@ -1,0 +1,9 @@
+"group","model","comparison","term","contrast_type","log_or","se","OR","CI_low","CI_high","p_value"
+"LMW Phthalates","Unadjusted","Class 1 vs Class 3","log_preg_dibp","Individual biomarker",0.445478981249217,0.208784266469082,1.56123782041084,1.03692729819076,2.35066000879146,0.0328689185771583
+"LMW Phthalates","Unadjusted","Class 1 vs Class 3","log_preg_dnbp","Individual biomarker",0.211423762339704,0.163352434553769,1.23543577530537,0.896957310577134,1.70164347500807,0.195568778534185
+"LMW Phthalates","Unadjusted","Class 1 vs Class 3","log_preg_mep","Individual biomarker",0.0993054337863262,0.113814658778215,1.10440357021342,0.883581895236681,1.38041222039008,0.382925396073023
+"LMW Phthalates","Unadjusted","Class 2 vs Class 3","log_preg_dibp","Individual biomarker",0.614217751734105,0.238878527690103,1.84821027465715,1.157214515246,2.95181331926353,0.0101330509340366
+"LMW Phthalates","Unadjusted","Class 2 vs Class 3","log_preg_dnbp","Individual biomarker",0.564959044977818,0.19599658590263,1.7593757259744,1.19818239370783,2.58341548115147,0.00394540253036893
+"LMW Phthalates","Unadjusted","Class 2 vs Class 3","log_preg_mep","Individual biomarker",0.271833787249918,0.136312739111429,1.3123688507461,1.00467169710084,1.71430329467694,0.0461310653398776
+"LMW Phthalates","Unadjusted","Class 1 vs Class 3","log_preg_mep + log_preg_dnbp + log_preg_dibp","Simultaneous mixture increase",0.451710434188653,0.218165885825122,1.57099697569464,1.02439817926193,2.4092501798665,0.0384064175401723
+"LMW Phthalates","Unadjusted","Class 2 vs Class 3","log_preg_mep + log_preg_dnbp + log_preg_dibp","Simultaneous mixture increase",0.83943613194545,0.267404701451749,2.31506121961224,1.37070186256986,3.91004681390324,0.00169411308393346

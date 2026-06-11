@@ -1,0 +1,7 @@
+"group","model","comparison","term","contrast_type","log_or","se","OR","CI_low","CI_high","p_value"
+"Replacements","Unadjusted","Class 1 vs Class 3","log_preg_dehtp","Individual biomarker",-0.190454980327665,0.167585493749778,0.826582969385862,0.595161460491943,1.14799000041771,0.255762174900665
+"Replacements","Unadjusted","Class 1 vs Class 3","log_preg_dinch","Individual biomarker",-0.0759944303316261,0.207807739339929,0.926821368632672,0.616746252721513,1.39278973413076,0.714592034351425
+"Replacements","Unadjusted","Class 2 vs Class 3","log_preg_dehtp","Individual biomarker",-0.093413763804008,0.199176023786459,0.910816559394899,0.616437234834816,1.34577659814833,0.639068887239875
+"Replacements","Unadjusted","Class 2 vs Class 3","log_preg_dinch","Individual biomarker",-0.591897169089551,0.273760428618056,0.553276629095246,0.323528649089292,0.946175954323331,0.0306105404356097
+"Replacements","Unadjusted","Class 1 vs Class 3","log_preg_dehtp + log_preg_dinch","Simultaneous mixture increase",-0.149297370118954,0.218895246955025,0.86131294807884,0.560833025985849,1.32278229019092,0.49520771957864
+"Replacements","Unadjusted","Class 2 vs Class 3","log_preg_dehtp + log_preg_dinch","Simultaneous mixture increase",-0.534851323893764,0.284935772932483,0.585756371647704,0.335100283292803,1.02390401928154,0.0605051663359806
