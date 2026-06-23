@@ -50,7 +50,9 @@ all: \
 	results/tables/07_mixture_interaction/table_mixture_interaction.html \
 	results/qaqc/brain30reliability.csv \
 	results/models/06_sensitivities/coadjustment_liver.csv \
-	results/tables/08_sensitivities/table_multichem_coadjustment_results.html
+	results/models/06_sensitivities/quantized_liver.csv \
+	results/tables/08_sensitivities/table_multichem_coadjustment_results.html \
+	results/tables/08_sensitivities/table_multichem_quantized_results.html
 
 
 ## DIRECTORIES
@@ -357,6 +359,16 @@ scripts/10_sensitivities/92_multichem_coadjustment_make_table.R \
 results/models/06_sensitivities/coadjustment_liver.csv | dirs
 	$(RSCRIPT) scripts/10_sensitivities/92_multichem_coadjustment_make_table.R
 
+results/models/06_sensitivities/quantized_liver.csv: \
+scripts/10_sensitivities/93_multichem_quantized_fit.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R | dirs
+	$(RSCRIPT) scripts/10_sensitivities/93_multichem_quantized_fit.R
+	
+results/tables/08_sensitivities/table_multichem_quantized_results.html: \
+scripts/10_sensitivities/94_multichem_quantized_make_table.R \
+results/models/06_sensitivities/quantized_liver.csv | dirs
+	$(RSCRIPT) scripts/10_sensitivities/94_multichem_quantized_make_table.R
+	
 
 ## CLEANING
 clean:
