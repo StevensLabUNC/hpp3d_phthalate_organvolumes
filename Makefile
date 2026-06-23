@@ -48,7 +48,9 @@ all: \
 	results/figures/07_complete_case/forest_allmodels_complete_case.png \
 	results/models/05_mixture_interaction/mix_interaction_liver_hmw_lmw.csv \
 	results/tables/07_mixture_interaction/table_mixture_interaction.html \
-	results/qaqc/brain30reliability.csv
+	results/qaqc/brain30reliability.csv \
+	results/models/06_sensitivities/coadjustment_liver.csv \
+	results/tables/08_sensitivities/table_multichem_coadjustment_results.html
 
 
 ## DIRECTORIES
@@ -68,6 +70,7 @@ dirs:
 	mkdir -p results/models/03_trajectory/fits
 	mkdir -p results/models/04_complete_case
 	mkdir -p results/models/05_mixture_interaction
+	mkdir -p results/models/06_sensitivities
 	mkdir -p results/tables/01_descriptive
 	mkdir -p results/tables/02_exposure
 	mkdir -p results/tables/03_multichemical
@@ -75,6 +78,7 @@ dirs:
 	mkdir -p results/tables/05_trajectory
 	mkdir -p results/tables/06_complete_case
 	mkdir -p results/tables/07_mixture_interaction
+	mkdir -p results/tables/08_sensitivities
 	mkdir -p results/qaqc
 
 
@@ -340,6 +344,18 @@ results/tables/07_mixture_interaction/table_mixture_interaction.html: \
 scripts/09_mixture_interaction/82_mixture_interaction_make_table.R \
 results/models/05_mixture_interaction/mix_interaction_liver_hmw_lmw.csv | dirs
 	$(RSCRIPT) scripts/09_mixture_interaction/82_mixture_interaction_make_table.R
+
+
+## SENSITIVITIES
+results/models/06_sensitivities/coadjustment_liver.csv: \
+scripts/10_sensitivities/91_multichem_coadjustment_fit.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R | dirs
+	$(RSCRIPT) scripts/10_sensitivities/91_multichem_coadjustment_fit.R
+	
+results/tables/08_sensitivities/table_multichem_coadjustment_results.html: \
+scripts/10_sensitivities/92_multichem_coadjustment_make_table.R \
+results/models/06_sensitivities/coadjustment_liver.csv | dirs
+	$(RSCRIPT) scripts/10_sensitivities/92_multichem_coadjustment_make_table.R
 
 
 ## CLEANING
