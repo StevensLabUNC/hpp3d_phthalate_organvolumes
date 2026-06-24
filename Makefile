@@ -54,7 +54,9 @@ all: \
 	results/models/06_sensitivities/mix_interaction_quant_liver_hmw_lmw.csv \
 	results/tables/08_sensitivities/table_multichem_coadjustment_results.html \
 	results/tables/08_sensitivities/table_multichem_quantized_results.html \
-	results/tables/08_sensitivities/table_mixture_interaction_quantized.html
+	results/tables/08_sensitivities/table_mixture_interaction_quantized.html \
+	results/figures/08_sensitivities/forest_multichem_coadjustment_pavg_organ.png \
+	results/figures/08_sensitivities/forest_multichem_quantized_pavg_organ.png
 
 
 ## DIRECTORIES
@@ -67,6 +69,7 @@ dirs:
 	mkdir -p results/figures/05_singlechemical
 	mkdir -p results/figures/06_trajectory
 	mkdir -p results/figures/07_complete_case
+	mkdir -p results/figures/08_sensitivities
 	mkdir -p results/models/01_multichemical/preg_average
 	mkdir -p results/models/01_multichemical/trimester1
 	mkdir -p results/models/01_multichemical/sex_interaction
@@ -380,6 +383,16 @@ results/tables/08_sensitivities/table_mixture_interaction_quantized.html: \
 scripts/10_sensitivities/96_mixture_interaction_quantized_make_table.R \
 results/models/06_sensitivities/mix_interaction_quant_liver_hmw_lmw.csv | dirs
 	$(RSCRIPT) scripts/10_sensitivities/96_mixture_interaction_quantized_make_table.R
+	
+results/figures/08_sensitivities/forest_multichem_coadjustment_pavg_organ.png: \
+scripts/10_sensitivities/97_multichem_coadjustment_plot_results.R \
+results/models/06_sensitivities/coadjustment_liver.csv | dirs
+	$(RSCRIPT) scripts/10_sensitivities/97_multichem_coadjustment_plot_results.R
+	
+results/figures/08_sensitivities/forest_multichem_quantized_pavg_organ.png: \
+scripts/10_sensitivities/98_multichem_quantized_plot_results.R \
+results/models/06_sensitivities/quantized_liver.csv | dirs
+	$(RSCRIPT) scripts/10_sensitivities/98_multichem_quantized_plot_results.R
 	
 
 ## CLEANING
