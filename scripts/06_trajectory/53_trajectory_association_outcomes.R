@@ -40,15 +40,15 @@ postout <- merge(post, outs, all.x = TRUE, by = "Record")
 
 class_table <- postout %>% 
   mutate(class = case_when(class == 1 ~ "Small",
-                           class == 2 ~ "Medium with accelerated brain growth",
+                           class == 2 ~ "Medium, symmetric brain growth",
                            class == 3 ~ "Large",
-                           class == 4 ~ "Medium with decelerated brain growth"),
+                           class == 4 ~ "Medium, asymmetric brain growth"),
          Any_prior_preg = ifelse(Any_prior_preg == "Yes", "Any prior pregnancy", "No prior pregnancy"),
          race_eth = case_when(race_eth == "Black Non-Hispanic" ~ "Black Non-Hispanic",
                               race_eth == "White Non-Hispanic" ~ "White Non-Hispanic",
                               race_eth %in% c("Hispanic", "Other") ~ "Other")) %>%
-  mutate(class = factor(class, levels = c("Large", "Medium with accelerated brain growth",
-                                          "Medium with decelerated brain growth", "Small"))) %>% 
+  mutate(class = factor(class, levels = c("Large", "Medium, symmetric brain growth",
+                                          "Medium, asymmetric brain growth", "Small"))) %>% 
   tbl_summary(include = c(age, race_eth, highest_edu_r, Any_prior_preg, smoking, alcohol_new, drugs_new, bmi, sex_nb,
                           wgtg_nb, ga_weeks_delivery, apgar_bin, nicu, gdm_mom, hdp_mom),
               by = class,

@@ -34,20 +34,21 @@ fl <- data %>%
        shape = "Visit",
        color = "Visit",
        title = "Femur length",
-       subtitle = "Visit 1, n = 301; Visit 4, n = 257; Visit 7, n = 254")
+       subtitle = "Visit 1, n = 212; Visit 4, n = 187; Visit 7, n = 183")
 
 efw <- data %>% 
   ggplot(aes(x = ga_us/7, y = bio_efw, shape = factor(visit), color = factor(visit))) +
   geom_point() +
-  theme(legend.position = "none") +
   labs(x = "Gestational Age (weeks)",
        y = "Estimated fetal weight (g)",
        shape = "Visit",
        color = "Visit",
        title = "Estimated fetal weight",
-       subtitle = "Visit 1, n = 300; Visit 4, n = 257; Visit 7, n = 254")
+       subtitle = "Visit 1, n = 211; Visit 4, n = 187; Visit 7, n = 183")
 
 comb <- (brain | liver) /
         (fl | efw)
 
 ggsave("results\\figures\\01_descriptive\\observed_multipanel.png", comb, width = 15, height = 8)
+
+view(data %>% filter(visit == 7 & !is.na(bio_efw)))

@@ -174,8 +174,8 @@ efw4fig <- efw4tab %>%
                                 "#2166AC",
                                 "#1B7837"),
                      labels = c("Large, n = 52 (24%)",
-                                "Medium with accelerated \nbrain growth, n = 60 (28%)",
-                                "Medium with decelerated \nbrain growth, n = 63 (30%)",
+                                "Medium, symmetric \nbrain growth, n = 60 (28%)",
+                                "Medium, asymmetric \nbrain growth, n = 63 (30%)",
                                 "Small, n = 38, (18%)"))
 
 fig4 <- (brain4fig | liver4fig | efw4fig)

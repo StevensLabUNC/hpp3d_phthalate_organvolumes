@@ -14,7 +14,9 @@ tab1 <- rbind(liver, brain, brain_liver) %>%
          out = factor(out, levels = c("brain", "liver", "brain_liver")),
          adjustment = factor(adjustment, levels = c("adj", "unadj")))
 
-pa_volume_results <- ggplot(tab1, aes(x = est, y = exposure, shape = adjustment)) +
+pa_volume_results <- tab1 %>% 
+  filter(adjustment == "adj") %>% 
+  ggplot(aes(x = est, y = exposure)) +
   geom_vline(xintercept = 0, linetype = "dashed", color = "gray50") +
   geom_errorbar(aes(xmin = lcl, xmax = ucl),
                 position = position_dodge(width = 0.6),
@@ -28,20 +30,14 @@ pa_volume_results <- ggplot(tab1, aes(x = est, y = exposure, shape = adjustment)
                brain = "Brain Volume",
                brain_liver = "Brain:Liver Volume Ratio"))) +
   labs(title = "Pregnancy-Average Exposure Mixture Models",
-       x = "Percent change associated with doubling of exposure mixture",
-       shape = "Model") +
+       x = "Percent change associated with doubling of exposure mixture") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(labels = c(
     lmw = "LMW Mixture",
     hmw = "HMW Mixture",
-    rep = "Replacement Mixture")) +
-  scale_shape_discrete(labels = c(
-    adj = "Adjusted",
-    unadj = "Unadjusted"),
-    guide = guide_legend(reverse = TRUE)) 
+    rep = "Replacement Mixture"))
 
 ggsave("results\\figures\\04_multichemical\\forest_multichem_pavg_organ.png", pa_volume_results, width = 10, height = 4, dpi = 300)
-
 
 
 brain_efw <- read.csv("results\\models\\01_multichemical\\preg_average\\preg_average_brain_efw.csv") %>% 
@@ -60,7 +56,9 @@ tab2 <- rbind(brain_efw, brain_femur, liver_efw, liver_femur) %>%
          out = factor(out, levels = c("brain_efw", "brain_femur", "liver_efw", "liver_femur")),
          adjustment = factor(adjustment, levels = c("adj", "unadj")))
 
-pa_bio_results <- ggplot(tab2, aes(x = est, y = exposure, shape = adjustment)) +
+pa_bio_results <- tab2 %>% 
+  filter(adjustment == "adj") %>% 
+  ggplot(aes(x = est, y = exposure)) +
   geom_vline(xintercept = 0, linetype = "dashed", color = "gray50") +
   geom_errorbar(aes(xmin = lcl, xmax = ucl),
                 position = position_dodge(width = 0.6),
@@ -75,16 +73,13 @@ pa_bio_results <- ggplot(tab2, aes(x = est, y = exposure, shape = adjustment)) +
                liver_efw = "Liver:EFW Ratio",
                liver_femur = "Liver:Femur Ratio"))) +
   labs(title = "Pregnancy-Average Exposure Mixture Models",
-       x = "Percent change associated with doubling of exposure mixture",
-       shape = "Model") +
+       x = "Percent change associated with doubling of exposure mixture") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(labels = c(
     lmw = "LMW Mixture",
     hmw = "HMW Mixture",
     rep = "Replacement Mixture")) +
-  scale_shape_discrete(labels = c(
-    adj = "Adjusted",
-    unadj = "Unadjusted"),
-    guide = guide_legend(reverse = TRUE)) 
+  scale_x_continuous(breaks = c(-5, 0, 5),
+                     limits = c(-9, 5))
 
 ggsave("results\\figures\\04_multichemical\\forest_multichem_pavg_ratios.png", pa_bio_results, width = 11, height = 4, dpi = 300)

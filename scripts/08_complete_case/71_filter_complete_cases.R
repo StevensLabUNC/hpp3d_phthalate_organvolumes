@@ -22,24 +22,64 @@ data <- read.csv("derived_data\\cleaned_dataset.csv") %>%
          LGA = factor(LGA, levels = c("0", "1"))) %>% 
   select(Record, visit, ga_us, ga_sq,
          log_brain, log_liver,
+         log_efw, bio_femurlength,
          all_of(c(preg_log_lmw, preg_log_hmw, preg_log_rep)),
          all_of(cov)) %>% 
-  mutate(log_brain_liver = log2((2**log_brain)/(2**log_liver)))
+  mutate(log_brain_liver = log2((2**log_brain)/(2**log_liver)),
+         log_liver_efw = log2((2**log_liver)/(2**log_efw)),
+         log_liver_femur = log2((2**log_liver) / bio_femurlength),
+         log_brain_efw = log2((2**log_brain)/(2**log_efw)),
+         log_brain_femur = log2((2**log_brain) / bio_femurlength))
 
 comp_brain <- data %>% 
-  select(-c(log_liver, log_brain_liver)) %>% 
+  select(-c(log_liver, log_brain_liver, log_efw, bio_femurlength,
+            log_liver_efw, log_liver_femur, log_brain_efw, log_brain_femur)) %>% 
   filter(complete.cases(.))
 
 write.csv(comp_brain, "derived_data\\complete_brain.csv", row.names = FALSE)
 
 comp_liver <- data %>% 
-  select(-c(log_brain, log_brain_liver)) %>% 
+  select(-c(log_brain, log_brain_liver,log_efw, bio_femurlength,
+            log_liver_efw, log_liver_femur, log_brain_efw, log_brain_femur)) %>% 
   filter(complete.cases(.))
 
 write.csv(comp_liver, "derived_data\\complete_liver.csv", row.names = FALSE)
 
 comp_brain_liver <- data %>% 
-  select(-c(log_liver, log_brain)) %>% 
+  select(-c(log_liver, log_brain, log_efw, bio_femurlength,
+            log_liver_efw, log_liver_femur, log_brain_efw, log_brain_femur)) %>% 
   filter(complete.cases(.))
 
 write.csv(comp_brain_liver, "derived_data\\complete_brain_liver.csv", row.names = FALSE)
+
+comp_liver_efw <- data %>% 
+  filter(visit %in% c(1, 7)) %>% 
+  select(-c(log_liver, log_brain, log_brain_liver, log_efw, bio_femurlength,
+            log_liver_femur, log_brain_efw, log_brain_femur)) %>% 
+  filter(complete.cases(.))
+
+write.csv(comp_liver_efw, "derived_data\\complete_liver_efw.csv", row.names = FALSE)
+
+comp_liver_femur <- data %>% 
+  filter(visit %in% c(1, 7)) %>% 
+  select(-c(log_liver, log_brain, log_brain_liver, log_efw, bio_femurlength,
+            log_liver_efw, log_brain_efw, log_brain_femur)) %>% 
+  filter(complete.cases(.))
+
+write.csv(comp_liver_femur, "derived_data\\complete_liver_femur.csv", row.names = FALSE)
+
+comp_brain_efw <- data %>% 
+  filter(visit %in% c(1, 7)) %>% 
+  select(-c(log_liver, log_brain, log_brain_liver, log_efw, bio_femurlength,
+            log_liver_efw, log_liver_femur, log_brain_femur)) %>% 
+  filter(complete.cases(.))
+
+write.csv(comp_brain_efw, "derived_data\\complete_brain_efw.csv", row.names = FALSE)
+
+comp_brain_femur <- data %>% 
+  filter(visit %in% c(1, 7)) %>% 
+  select(-c(log_liver, log_brain, log_brain_liver, log_efw, bio_femurlength,
+            log_liver_efw, log_liver_femur, log_brain_efw)) %>% 
+  filter(complete.cases(.))
+
+write.csv(comp_brain_femur, "derived_data\\complete_brain_femur.csv", row.names = FALSE)

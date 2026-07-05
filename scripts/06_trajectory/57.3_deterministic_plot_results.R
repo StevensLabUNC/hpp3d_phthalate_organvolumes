@@ -13,9 +13,11 @@ unadj <- rbind(lmw_unadj, hmw_unadj, rep_unadj) %>%
   mutate(exp = rep(exps, 2)) %>% 
   mutate(exp = factor(exp, levels = exps)) %>% 
   mutate(comparison = factor(comparison, levels = c("Class 1 vs Class 3",
-                                                    "Class 2 vs Class 3")))
+                                                    "Class 2 vs Class 3"))) %>% 
+  filter(contrast_type == "Simultaneous mixture increase") %>% 
+  mutate(group = factor(group, levels = c("LMW Phthalates", "HMW Phthalates", "Replacements")))
 
-unadj_results <- ggplot(unadj, aes(x = OR, y = exp, color = comparison)) +
+unadj_results <- ggplot(unadj, aes(x = OR, y = group, color = comparison)) +
   geom_vline(xintercept = 1, linetype = "dashed", color = "gray50") +
   geom_errorbar(aes(xmin = CI_low, xmax = CI_high),
                 position = position_dodge(width = 0.6),
@@ -28,14 +30,14 @@ unadj_results <- ggplot(unadj, aes(x = OR, y = exp, color = comparison)) +
                                                 "Class 2 vs Class 3" = "Small vs Large"))) +
   labs(x = "Odds ratio of class membership associated with doubling of exposure (mixture)") +
   theme(axis.title.y = element_blank()) + 
-  scale_y_discrete(limits = rev(levels(unadj$exp))) +
+  scale_y_discrete(limits = rev(levels(unadj$group))) +
   coord_transform(x = "log") + 
   scale_x_continuous(breaks = c(0.5, 1, 2.5, 5, 7.5)) +
   scale_color_manual(values = c("#B2182B",
                                 "#1B7837")) +
   theme(legend.position = "none")
 
-ggsave("results\\figures\\06_trajectory\\forest_deterministic_3class_odds_unadj.png", unadj_results, width = 7, height = 5, dpi = 300)
+ggsave("results\\figures\\06_trajectory\\forest_deterministic_3class_odds_unadj.png", unadj_results, width = 7, height = 2.5, dpi = 300)
 
 lmw_adj <- read.csv("results\\models\\03_trajectory\\deterministic_models\\3class_lmw_adj.csv")
 hmw_adj <- read.csv("results\\models\\03_trajectory\\deterministic_models\\3class_hmw_adj.csv")
@@ -46,9 +48,11 @@ adj <- rbind(lmw_adj, hmw_adj, rep_adj) %>%
   mutate(exp = rep(exps, 2)) %>% 
   mutate(exp = factor(exp, levels = exps)) %>% 
   mutate(comparison = factor(comparison, levels = c("Class 1 vs Class 3",
-                                                    "Class 2 vs Class 3")))
+                                                    "Class 2 vs Class 3"))) %>% 
+  filter(contrast_type == "Simultaneous mixture increase") %>% 
+  mutate(group = factor(group, levels = c("LMW Phthalates", "HMW Phthalates", "Replacements")))
 
-adj_results <- ggplot(adj, aes(x = OR, y = exp, color = comparison)) +
+adj_results <- ggplot(adj, aes(x = OR, y = group, color = comparison)) +
   geom_vline(xintercept = 1, linetype = "dashed", color = "gray50") +
   geom_errorbar(aes(xmin = CI_low, xmax = CI_high),
                 position = position_dodge(width = 0.6),
@@ -61,11 +65,11 @@ adj_results <- ggplot(adj, aes(x = OR, y = exp, color = comparison)) +
                                                 "Class 2 vs Class 3" = "Small vs Large"))) +
   labs(x = "Odds ratio of class membership associated with doubling of exposure (mixture)") +
   theme(axis.title.y = element_blank()) + 
-  scale_y_discrete(limits = rev(levels(unadj$exp))) +
+  scale_y_discrete(limits = rev(levels(unadj$group))) +
   coord_transform(x = "log") + 
   scale_x_continuous(breaks = c(0.5, 1, 2.5, 5, 7.5)) +
   scale_color_manual(values = c("#B2182B",
                                 "#1B7837")) +
   theme(legend.position = "none")
 
-ggsave("results\\figures\\06_trajectory\\forest_deterministic_3class_odds_adj.png", adj_results, width = 7, height = 5, dpi = 300)
+ggsave("results\\figures\\06_trajectory\\forest_deterministic_3class_odds_adj.png", adj_results, width = 7, height = 2.5, dpi = 300)

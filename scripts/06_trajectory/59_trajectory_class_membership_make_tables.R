@@ -13,11 +13,11 @@ unadj <- rbind(lmw_unadj, hmw_unadj, rep_unadj) %>%
   arrange(comparison) %>% 
   mutate(exp = rep(exps, 3)) %>% 
   mutate(exp = factor(exp, levels = exps)) %>% 
-  mutate(comparison = case_when(comparison == "Class 2 vs Class 3" ~ "Medium with accelerated brain growth vs Large",
-                                comparison == "Class 4 vs Class 3" ~ "Medium with decelerated brain growth vs Large",
+  mutate(comparison = case_when(comparison == "Class 2 vs Class 3" ~ "Medium, symmetric brain growth vs Large",
+                                comparison == "Class 4 vs Class 3" ~ "Medium, asymmetric brain growth vs Large",
                                 comparison == "Class 1 vs Class 3" ~ "Small vs Large")) %>% 
-  mutate(comparison = factor(comparison, levels = c("Medium with accelerated brain growth vs Large",
-                                                    "Medium with decelerated brain growth vs Large",
+  mutate(comparison = factor(comparison, levels = c("Medium, symmetric brain growth vs Large",
+                                                    "Medium, asymmetric brain growth vs Large",
                                                     "Small vs Large")))
 
 lmw_adj <- read.csv("results\\models\\03_trajectory\\deterministic_models\\class_lmw_adj.csv")
@@ -28,11 +28,11 @@ adj <- rbind(lmw_adj, hmw_adj, rep_adj) %>%
   arrange(comparison) %>% 
   mutate(exp = rep(exps, 3)) %>% 
   mutate(exp = factor(exp, levels = exps)) %>% 
-  mutate(comparison = case_when(comparison == "Class 2 vs Class 3" ~ "Medium with accelerated brain growth vs Large",
-                                comparison == "Class 4 vs Class 3" ~ "Medium with decelerated brain growth vs Large",
+  mutate(comparison = case_when(comparison == "Class 2 vs Class 3" ~ "Medium, symmetric brain growth vs Large",
+                                comparison == "Class 4 vs Class 3" ~ "Medium, asymmetric brain growth vs Large",
                                 comparison == "Class 1 vs Class 3" ~ "Small vs Large")) %>% 
-  mutate(comparison = factor(comparison, levels = c("Medium with accelerated brain growth vs Large",
-                                                    "Medium with decelerated brain growth vs Large",
+  mutate(comparison = factor(comparison, levels = c("Medium, symmetric brain growth vs Large",
+                                                    "Medium, asymmetric brain growth vs Large",
                                                     "Small vs Large")))
 
 res <- rbind(unadj, adj) %>% 
@@ -69,11 +69,11 @@ unadj_p <- rbind(lmw_unadj_p, hmw_unadj_p, rep_unadj_p) %>%
   arrange(comparison) %>% 
   mutate(exp = rep(exps, 3)) %>% 
   mutate(exp = factor(exp, levels = exps)) %>% 
-  mutate(comparison = case_when(comparison == "Class 2 vs Class 3" ~ "Medium with accelerated brain growth vs Large",
-                                comparison == "Class 4 vs Class 3" ~ "Medium with decelerated brain growth vs Large",
+  mutate(comparison = case_when(comparison == "Class 2 vs Class 3" ~ "Medium, symmetric brain growth vs Large",
+                                comparison == "Class 4 vs Class 3" ~ "Medium, asymmetric brain growth vs Large",
                                 comparison == "Class 1 vs Class 3" ~ "Small vs Large")) %>% 
-  mutate(comparison = factor(comparison, levels = c("Medium with accelerated brain growth vs Large",
-                                                    "Medium with decelerated brain growth vs Large",
+  mutate(comparison = factor(comparison, levels = c("Medium, symmetric brain growth vs Large",
+                                                    "Medium, asymmetric brain growth vs Large",
                                                     "Small vs Large")))
 
 lmw_adj_p <- read.csv("results\\models\\03_trajectory\\probabilistic_models\\class_lmw_adj.csv")
@@ -84,11 +84,11 @@ adj_p <- rbind(lmw_adj_p, hmw_adj_p, rep_adj_p) %>%
   arrange(comparison) %>% 
   mutate(exp = rep(exps, 3)) %>% 
   mutate(exp = factor(exp, levels = exps)) %>% 
-  mutate(comparison = case_when(comparison == "Class 2 vs Class 3" ~ "Medium with accelerated brain growth vs Large",
-                                comparison == "Class 4 vs Class 3" ~ "Medium with decelerated brain growth vs Large",
+  mutate(comparison = case_when(comparison == "Class 2 vs Class 3" ~ "Medium, symmetric brain growth vs Large",
+                                comparison == "Class 4 vs Class 3" ~ "Medium, asymmetric brain growth vs Large",
                                 comparison == "Class 1 vs Class 3" ~ "Small vs Large")) %>% 
-  mutate(comparison = factor(comparison, levels = c("Medium with accelerated brain growth vs Large",
-                                                    "Medium with decelerated brain growth vs Large",
+  mutate(comparison = factor(comparison, levels = c("Medium, symmetric brain growth vs Large",
+                                                    "Medium, asymmetric brain growth vs Large",
                                                     "Small vs Large")))
 
 res_p <- rbind(unadj_p, adj_p) %>% 
