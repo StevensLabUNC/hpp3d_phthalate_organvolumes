@@ -75,42 +75,10 @@ run_outcome_models <- function(data, outcome, label){
   write.csv(combine.results, file = out_file)
 }
 
-run_outcome_models_lin <- function(data, outcome, label){
-  
-  ## Run models - Preg Average exposure
-  adj.mep   <- geemod.fit(data, outcome, cov[-2], "log_preg_mep", paste("Adjusted model for MEP,", label))
-  adj.dnbp   <- geemod.fit(data, outcome, cov[-2], "log_preg_dnbp", paste("Adjusted model for DNBP,", label))
-  adj.dibp   <- geemod.fit(data, outcome, cov[-2], "log_preg_dibp", paste("Adjusted model for DIBP,", label))
-  adj.mbzp   <- geemod.fit(data, outcome, cov[-2], "log_preg_mbzp", paste("Adjusted model for MBZP,", label))
-  adj.mcpp   <- geemod.fit(data, outcome, cov[-2], "log_preg_mcpp", paste("Adjusted model for MCPP,", label))
-  adj.dehp   <- geemod.fit(data, outcome, cov[-2], "log_preg_dehp", paste("Adjusted model for DEHP,", label))
-  adj.dinp   <- geemod.fit(data, outcome, cov[-2], "log_preg_dinp", paste("Adjusted model for DINP,", label))
-  adj.mcnp   <- geemod.fit(data, outcome, cov[-2], "log_preg_mcnp", paste("Adjusted model for MCNP,", label))
-  adj.dehtp   <- geemod.fit(data, outcome, cov[-2], "log_preg_dehtp", paste("Adjusted model for DEHTP,", label))
-  adj.dinch   <- geemod.fit(data, outcome, cov[-2], "log_preg_dinch", paste("Adjusted model for DINCH,", label))
-  
-  
-  ## Combine results
-  combine.results <- rbind(adj.mep,
-                           adj.dnbp, 
-                           adj.dibp,
-                           adj.mbzp,
-                           adj.mcpp,
-                           adj.dehp,
-                           adj.dinp,
-                           adj.mcnp,
-                           adj.dehtp,
-                           adj.dinch)
-  
-  ## Save to CSV
-  out_file <- paste0("results\\models\\04_complete_case\\complete_case_single_chemical_", label, ".csv")
-  write.csv(combine.results, file = out_file)
-}
-
 run_outcome_models(comp_brain, "log_brain", "brain")
 run_outcome_models(comp_liver, "log_liver", "liver")
 run_outcome_models(comp_brain_liver, "log_brain_liver", "brain_liver")
-run_outcome_models_lin(comp_liver_efw, "log_liver_efw", "liver_efw")
-run_outcome_models_lin(comp_liver_femur, "log_liver_femur", "liver_femur")
-run_outcome_models_lin(comp_brain_efw, "log_brain_efw", "brain_efw")
-run_outcome_models_lin(comp_brain_femur, "log_brain_femur", "brain_femur")
+run_outcome_models(comp_liver_efw, "log_liver_efw", "liver_efw")
+run_outcome_models(comp_liver_femur, "log_liver_femur", "liver_femur")
+run_outcome_models(comp_brain_efw, "log_brain_efw", "brain_efw")
+run_outcome_models(comp_brain_femur, "log_brain_femur", "brain_femur")
