@@ -13,12 +13,12 @@ raw_data_path <- Sys.getenv("RAW_DATA")
 imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>%
   filter(visit %in% c(1, 4, 5, 7))
 
-mod4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_multivariate.rds")
-mbrain4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_brain.rds")
-mliver4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_liver.rds")
-mefw4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_efw.rds")
+mod2 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_2class_multivariate.rds")
+mbrain2 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_2class_brain.rds")
+mliver2 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_2class_liver.rds")
+mefw2 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_2class_efw.rds")
 
-post <- predictClass(mod4, imp_data, subject = "Record")
+post <- predictClass(mod2, imp_data, subject = "Record")
 
 ind_data <- imp_data %>% 
   group_by(.imp, Record) %>% 
@@ -27,7 +27,7 @@ ind_data <- imp_data %>%
   ungroup()
 
 data <- merge(ind_data, post, all.x = TRUE, by = "Record") %>% 
-  mutate(class = factor(class, levels = c(3, 2, 4, 1)))
+  mutate(class = factor(class, levels = c(2, 1)))
 
 
 fit_multinom_group <- function(data, exposure_vars, covariates = NULL,
@@ -43,13 +43,25 @@ fit_multinom_group <- function(data, exposure_vars, covariates = NULL,
       fit <- multinom(form, data = dat, trace = FALSE)
       coefs <- coef(fit)
       vc <- vcov(fit)
-      class_levels <- rownames(coefs)
+      binary <- length(fit$lev) == 2L
+      
+      if (binary) {
+        class_levels <- fit$lev[2L]
+        
+        coefs <- matrix(
+          coefs,
+          nrow = 1,
+          dimnames = list(class_levels, names(coefs))
+        )
+      } else {
+        class_levels <- rownames(coefs)
+      }
       
       map_dfr(class_levels, function(cls) {
         
         beta <- coefs[cls, v]
         
-        vc_name <- paste(cls, v, sep = ":")
+        vc_name <- if (binary) v else paste(cls, v, sep = ":")
         se <- sqrt(vc[vc_name, vc_name])
         
         z <- beta / se
@@ -58,7 +70,7 @@ fit_multinom_group <- function(data, exposure_vars, covariates = NULL,
         tibble(
           group = group_name,
           model = model_name,
-          comparison = paste0("Class ", cls, " vs Class 3"),
+          comparison = paste0("Class ", cls, " vs Class 2"),
           term = v,
           contrast_type = "Individual biomarker",
           log_or = beta,
@@ -74,21 +86,34 @@ fit_multinom_group <- function(data, exposure_vars, covariates = NULL,
     fit <- multinom(form, data = dat, trace = FALSE)
     coefs <- coef(fit)
     vc <- vcov(fit)
-    class_levels <- rownames(coefs)
+    binary <- length(fit$lev) == 2L
+    
+    if (binary) {
+      class_levels <- fit$lev[2L]
+      
+      coefs <- matrix(
+        coefs,
+        nrow = 1,
+        dimnames = list(class_levels, names(coefs))
+      )
+    } else {
+      class_levels <- rownames(coefs)
+    }
     
     mixture_results <- map_dfr(class_levels, function(cls) {
       
       beta_vec <- coefs[cls, exposure_vars]
       beta_mix <- sum(beta_vec)
       
-      vc_names <- paste(cls, exposure_vars, sep = ":")
+      vc_names <- if (binary) exposure_vars else
+        paste(cls, exposure_vars, sep = ":")
       vc_sub <- vc[vc_names, vc_names, drop = FALSE]
       var_mix <- sum(vc_sub)
       
       tibble(
         group = group_name,
         model = model_name,
-        comparison = paste0("Class ", cls, " vs Class 3"),
+        comparison = paste0("Class ", cls, " vs Class 2"),
         term = paste(exposure_vars, collapse = " + "),
         contrast_type = "Simultaneous mixture increase",
         log_or = beta_mix,
@@ -132,7 +157,7 @@ lmw_unadj <- fit_multinom_group(data = data,
                                 group_name = "LMW Phthalates",
                                 model_name = "Unadjusted")
 
-write.csv(lmw_unadj, "results\\models\\03_trajectory\\deterministic_models\\class_lmw_unadj.csv", row.names = FALSE)
+write.csv(lmw_unadj, "results\\models\\03_trajectory\\deterministic_models\\2class_lmw_unadj.csv", row.names = FALSE)
 
 lmw_adj <- fit_multinom_group(data = data,
                               exposure_vars = preg_log_lmw,
@@ -140,7 +165,7 @@ lmw_adj <- fit_multinom_group(data = data,
                               group_name = "LMW Phthalates",
                               model_name = "Adjusted")
 
-write.csv(lmw_adj, "results\\models\\03_trajectory\\deterministic_models\\class_lmw_adj.csv", row.names = FALSE)
+write.csv(lmw_adj, "results\\models\\03_trajectory\\deterministic_models\\2class_lmw_adj.csv", row.names = FALSE)
 
 hmw_unadj <- fit_multinom_group(data = data,
                                 exposure_vars = preg_log_hmw,
@@ -148,7 +173,7 @@ hmw_unadj <- fit_multinom_group(data = data,
                                 group_name = "HMW Phthalates",
                                 model_name = "Unadjusted")
 
-write.csv(hmw_unadj, "results\\models\\03_trajectory\\deterministic_models\\class_hmw_unadj.csv", row.names = FALSE)
+write.csv(hmw_unadj, "results\\models\\03_trajectory\\deterministic_models\\2class_hmw_unadj.csv", row.names = FALSE)
 
 hmw_adj <- fit_multinom_group(data = data,
                               exposure_vars = preg_log_hmw,
@@ -156,7 +181,7 @@ hmw_adj <- fit_multinom_group(data = data,
                               group_name = "HMW Phthalates",
                               model_name = "Adjusted")
 
-write.csv(hmw_adj, "results\\models\\03_trajectory\\deterministic_models\\class_hmw_adj.csv", row.names = FALSE)
+write.csv(hmw_adj, "results\\models\\03_trajectory\\deterministic_models\\2class_hmw_adj.csv", row.names = FALSE)
 
 rep_unadj <- fit_multinom_group(data = data,
                                 exposure_vars = preg_log_rep,
@@ -164,7 +189,7 @@ rep_unadj <- fit_multinom_group(data = data,
                                 group_name = "Replacements",
                                 model_name = "Unadjusted")
 
-write.csv(rep_unadj, "results\\models\\03_trajectory\\deterministic_models\\class_rep_unadj.csv", row.names = FALSE)
+write.csv(rep_unadj, "results\\models\\03_trajectory\\deterministic_models\\2class_rep_unadj.csv", row.names = FALSE)
 
 rep_adj <- fit_multinom_group(data = data,
                               exposure_vars = preg_log_rep,
@@ -172,4 +197,4 @@ rep_adj <- fit_multinom_group(data = data,
                               group_name = "Replacements",
                               model_name = "Adjusted")
 
-write.csv(rep_adj, "results\\models\\03_trajectory\\deterministic_models\\class_rep_adj.csv", row.names = FALSE)
+write.csv(rep_adj, "results\\models\\03_trajectory\\deterministic_models\\2class_rep_adj.csv", row.names = FALSE)

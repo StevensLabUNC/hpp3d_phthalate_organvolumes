@@ -1,7 +1,7 @@
 "group","model","comparison","term","contrast_type","log_or","se","OR","CI_low","CI_high","p_value"
-"Replacements","Unadjusted","Class 1 vs Class 3","log_preg_dehtp","Individual biomarker",-0.190454980327665,0.167585493749778,0.826582969385862,0.595161460491943,1.14799000041771,0.255762174900665
-"Replacements","Unadjusted","Class 1 vs Class 3","log_preg_dinch","Individual biomarker",-0.0759944303316261,0.207807739339929,0.926821368632672,0.616746252721513,1.39278973413076,0.714592034351425
-"Replacements","Unadjusted","Class 2 vs Class 3","log_preg_dehtp","Individual biomarker",-0.093413763804008,0.199176023786459,0.910816559394899,0.616437234834816,1.34577659814833,0.639068887239875
-"Replacements","Unadjusted","Class 2 vs Class 3","log_preg_dinch","Individual biomarker",-0.591897169089551,0.273760428618056,0.553276629095246,0.323528649089292,0.946175954323331,0.0306105404356097
-"Replacements","Unadjusted","Class 1 vs Class 3","log_preg_dehtp + log_preg_dinch","Simultaneous mixture increase",-0.149297370118954,0.218895246955025,0.86131294807884,0.560833025985849,1.32278229019092,0.49520771957864
-"Replacements","Unadjusted","Class 2 vs Class 3","log_preg_dehtp + log_preg_dinch","Simultaneous mixture increase",-0.534851323893764,0.284935772932483,0.585756371647704,0.335100283292803,1.02390401928154,0.0605051663359806
+"Replacements","Unadjusted","Class 1 vs Class 3","log_preg_dehtp","Individual biomarker",0.0577265398037873,0.191954453061313,1.05942524545902,0.72723603214188,1.543352915848,0.763620083983715
+"Replacements","Unadjusted","Class 1 vs Class 3","log_preg_dinch","Individual biomarker",-0.175439298565593,0.249598476501866,0.83908832949281,0.514452365267028,1.36858001289504,0.482126737092716
+"Replacements","Unadjusted","Class 2 vs Class 3","log_preg_dehtp","Individual biomarker",-0.0500204688141535,0.167582864626813,0.951209954161675,0.684899694052204,1.32106990958488,0.76533531130006
+"Replacements","Unadjusted","Class 2 vs Class 3","log_preg_dinch","Individual biomarker",0.0334792658778563,0.211182066101689,1.03404600346787,0.683562228082473,1.5642337937357,0.874037045334901
+"Replacements","Unadjusted","Class 1 vs Class 3","log_preg_dehtp + log_preg_dinch","Simultaneous mixture increase",-0.116150361498938,0.261667432074205,0.890341340173816,0.533114781356157,1.48693626540609,0.657125416552204
+"Replacements","Unadjusted","Class 2 vs Class 3","log_preg_dehtp + log_preg_dinch","Simultaneous mixture increase",0.00325381280040489,0.221973364500757,1.00325911219546,0.649330152793919,1.55010335169615,0.98830456964364

@@ -12,15 +12,15 @@ imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>%
          liver = 2^(log_liver),
          efw = 2^(log_efw))
 
-mod4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_multivariate.rds")
-mbrain4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_brain.rds")
-mliver4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_liver.rds")
-mefw4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_efw.rds")
+mod3 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_3class_multivariate.rds")
+mbrain3 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_3class_brain.rds")
+mliver3 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_3class_liver.rds")
+mefw3 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_3class_efw.rds")
 
-post <- predictClass(mod4, imp_data, subject = "Record")
+post <- predictClass(mod3, imp_data, subject = "Record")
 
 data <- merge(imp_data, post, by = "Record") %>% 
-  select(Record, visit, brain, liver, efw, class, probYT1, probYT2, probYT3, probYT4)
+  select(Record, visit, brain, liver, efw, class, probYT1, probYT2, probYT3)
 
 table1 <- data %>% 
   group_by(Record, class) %>% 

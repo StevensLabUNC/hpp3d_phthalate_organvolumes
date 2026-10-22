@@ -27,21 +27,21 @@ all: \
 	results/tables/04_singlechemical/table_singlechem_results.html \
 	results/figures/05_singlechemical/forest_singlechem_liver.png \
 	results/models/03_trajectory/trajectory_summary_table.csv \
-	results/figures/06_trajectory/trajectory_4class_curves.png \
-	results/tables/05_trajectory/trajectory_group_table.html \
+	results/figures/06_trajectory/trajectory_3class_curves.png \
+	results/tables/05_trajectory/trajectory_2group_table.html \
 	results/tables/05_trajectory/trajectory_3group_table.html \
 	results/tables/05_trajectory/avg_measurments_by_class.csv \
-	results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv \
-	results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv \
-	results/figures/06_trajectory/forest_deterministic_class_odds_unadj.png \
-	results/figures/06_trajectory/forest_probabilistic_class_odds_unadj.png \
-	results/figures/06_trajectory/forest_deterministic_3class_odds_unadj.png \
-	results/figures/06_trajectory/forest_probabilistic_3class_odds_unadj.png \
-	results/tables/05_trajectory/trajectory_odds_deterministic_results.html \
-	results/tables/05_trajectory/trajectory_odds_deterministic_3group_results.html \
+	results/models/03_trajectory/deterministic_models/2class_lmw_unadj.csv \
+	results/models/03_trajectory/probabilistic_models/2class_lmw_unadj.csv \
 	results/models/03_trajectory/deterministic_models/3class_lmw_unadj.csv \
 	results/models/03_trajectory/probabilistic_models/3class_lmw_unadj.csv \
-	results/figures/06_trajectory/curves_forest_4group.png \
+	results/figures/06_trajectory/forest_deterministic_2class_odds_unadj.png \
+	results/figures/06_trajectory/forest_probabilistic_2class_odds_unadj.png \
+	results/figures/06_trajectory/forest_deterministic_3class_odds_unadj.png \
+	results/figures/06_trajectory/forest_probabilistic_3class_odds_unadj.png \
+	results/tables/05_trajectory/trajectory_odds_deterministic_2group_results.html \
+	results/tables/05_trajectory/trajectory_odds_deterministic_3group_results.html \
+	results/figures/06_trajectory/curves_forest_3group.png \
 	results/models/04_complete_case/complete_case_multichem_brain.csv \
 	results/models/04_complete_case/complete_case_single_chemical_brain.csv \
 	results/tables/06_complete_case/table_multichem_complete_case_results.html \
@@ -219,62 +219,16 @@ scripts/06_trajectory/51_trajectory_fit_latent_classes.R \
 derived_data/imputed_dataset.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/51_trajectory_fit_latent_classes.R
 
-results/figures/06_trajectory/trajectory_4class_curves.png: \
+results/figures/06_trajectory/trajectory_3class_curves.png: \
 scripts/06_trajectory/52_trajectory_plot_classes.R \
 results/models/03_trajectory/trajectory_summary_table.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/52_trajectory_plot_classes.R
 	
-results/tables/05_trajectory/trajectory_group_table.html: \
-scripts/06_trajectory/53_trajectory_association_outcomes.R \
+results/tables/05_trajectory/trajectory_2group_table.html: \
+scripts/06_trajectory/53.2_trajectory_association_outcomes.R \
 derived_data/imputed_dataset.csv scripts/99_utils/config.R \
 results/models/03_trajectory/trajectory_summary_table.csv | dirs
-	$(RSCRIPT) scripts/06_trajectory/53_trajectory_association_outcomes.R
-	
-results/tables/05_trajectory/avg_measurments_by_class.csv: \
-scripts/06_trajectory/54_trajectory_class_missingness_patterns.R \
-derived_data/imputed_dataset.csv scripts/99_utils/config.R \
-results/models/03_trajectory/trajectory_summary_table.csv | dirs
-	$(RSCRIPT) scripts/06_trajectory/54_trajectory_class_missingness_patterns.R
-
-results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv: \
-scripts/06_trajectory/55_trajectory_fit_deterministic_exposure_models.R \
-derived_data/imputed_dataset.csv scripts/99_utils/config.R \
-results/models/03_trajectory/trajectory_summary_table.csv | dirs
-	$(RSCRIPT) scripts/06_trajectory/55_trajectory_fit_deterministic_exposure_models.R
-	
-results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv: \
-scripts/06_trajectory/56_trajectory_fit_probabilistic_exposure_models.R \
-derived_data/imputed_dataset.csv scripts/99_utils/config.R \
-results/models/03_trajectory/trajectory_summary_table.csv | dirs
-	$(RSCRIPT) scripts/06_trajectory/56_trajectory_fit_probabilistic_exposure_models.R
-	
-results/figures/06_trajectory/forest_deterministic_class_odds_unadj.png: \
-scripts/06_trajectory/57_deterministic_plot_results.R \
-results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv | dirs
-	$(RSCRIPT) scripts/06_trajectory/57_deterministic_plot_results.R
-	
-results/figures/06_trajectory/forest_probabilistic_class_odds_unadj.png: \
-scripts/06_trajectory/58_probabilistic_plot_results.R \
-results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv | dirs
-	$(RSCRIPT) scripts/06_trajectory/58_probabilistic_plot_results.R
-	
-results/tables/05_trajectory/trajectory_odds_deterministic_results.html: \
-scripts/06_trajectory/59_trajectory_class_membership_make_tables.R \
-results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv \
-results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv | dirs
-	$(RSCRIPT) scripts/06_trajectory/59_trajectory_class_membership_make_tables.R
-	
-results/models/03_trajectory/deterministic_models/3class_lmw_unadj.csv: \
-scripts/06_trajectory/55.3_trajectory_fit_deterministic_exposure_models.R \
-derived_data/imputed_dataset.csv scripts/99_utils/config.R \
-results/models/03_trajectory/trajectory_summary_table.csv | dirs
-	$(RSCRIPT) scripts/06_trajectory/55.3_trajectory_fit_deterministic_exposure_models.R
-	
-results/models/03_trajectory/probabilistic_models/3class_lmw_unadj.csv: \
-scripts/06_trajectory/56.3_trajectory_fit_probabilistic_exposure_models.R \
-derived_data/imputed_dataset.csv scripts/99_utils/config.R \
-results/models/03_trajectory/trajectory_summary_table.csv | dirs
-	$(RSCRIPT) scripts/06_trajectory/56.3_trajectory_fit_probabilistic_exposure_models.R
+	$(RSCRIPT) scripts/06_trajectory/53.2_trajectory_association_outcomes.R
 	
 results/tables/05_trajectory/trajectory_3group_table.html: \
 scripts/06_trajectory/53.3_trajectory_association_outcomes.R \
@@ -282,26 +236,72 @@ derived_data/imputed_dataset.csv scripts/99_utils/config.R \
 results/models/03_trajectory/trajectory_summary_table.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/53.3_trajectory_association_outcomes.R
 	
+results/tables/05_trajectory/avg_measurments_by_class.csv: \
+scripts/06_trajectory/54_trajectory_class_missingness_patterns.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R \
+results/models/03_trajectory/trajectory_summary_table.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/54_trajectory_class_missingness_patterns.R
+
+results/models/03_trajectory/deterministic_models/2class_lmw_unadj.csv: \
+scripts/06_trajectory/55.2_trajectory_fit_deterministic_exposure_models.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R \
+results/models/03_trajectory/trajectory_summary_table.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/55.2_trajectory_fit_deterministic_exposure_models.R
+	
+results/models/03_trajectory/deterministic_models/3class_lmw_unadj.csv: \
+scripts/06_trajectory/55.3_trajectory_fit_deterministic_exposure_models.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R \
+results/models/03_trajectory/trajectory_summary_table.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/55.3_trajectory_fit_deterministic_exposure_models.R
+	
+results/models/03_trajectory/probabilistic_models/2class_lmw_unadj.csv: \
+scripts/06_trajectory/56.2_trajectory_fit_probabilistic_exposure_models.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R \
+results/models/03_trajectory/trajectory_summary_table.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/56.2_trajectory_fit_probabilistic_exposure_models.R
+	
+results/models/03_trajectory/probabilistic_models/3class_lmw_unadj.csv: \
+scripts/06_trajectory/56.3_trajectory_fit_probabilistic_exposure_models.R \
+derived_data/imputed_dataset.csv scripts/99_utils/config.R \
+results/models/03_trajectory/trajectory_summary_table.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/56.3_trajectory_fit_probabilistic_exposure_models.R
+	
+results/figures/06_trajectory/forest_deterministic_2class_odds_unadj.png: \
+scripts/06_trajectory/57.2_deterministic_plot_results.R \
+results/models/03_trajectory/deterministic_models/2class_lmw_unadj.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/57.2_deterministic_plot_results.R
+	
+results/figures/06_trajectory/forest_probabilistic_2class_odds_unadj.png: \
+scripts/06_trajectory/58.2_probabilistic_plot_results.R \
+results/models/03_trajectory/probabilistic_models/2class_lmw_unadj.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/58.2_probabilistic_plot_results.R
+	
 results/figures/06_trajectory/forest_deterministic_3class_odds_unadj.png: \
 scripts/06_trajectory/57.3_deterministic_plot_results.R \
-results/models/03_trajectory/deterministic_models/class_lmw_unadj.csv | dirs
+results/models/03_trajectory/deterministic_models/3class_lmw_unadj.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/57.3_deterministic_plot_results.R
 	
 results/figures/06_trajectory/forest_probabilistic_3class_odds_unadj.png: \
 scripts/06_trajectory/58.3_probabilistic_plot_results.R \
-results/models/03_trajectory/probabilistic_models/class_lmw_unadj.csv | dirs
+results/models/03_trajectory/probabilistic_models/3class_lmw_unadj.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/58.3_probabilistic_plot_results.R
 	
+results/tables/05_trajectory/trajectory_odds_deterministic_2group_results.html: \
+scripts/06_trajectory/59.2_trajectory_class_membership_make_tables.R \
+results/models/03_trajectory/deterministic_models/2class_lmw_unadj.csv \
+results/models/03_trajectory/probabilistic_models/2class_lmw_unadj.csv | dirs
+	$(RSCRIPT) scripts/06_trajectory/59.2_trajectory_class_membership_make_tables.R
+
 results/tables/05_trajectory/trajectory_odds_deterministic_3group_results.html: \
 scripts/06_trajectory/59.3_trajectory_class_membership_make_tables.R \
 results/models/03_trajectory/deterministic_models/3class_lmw_unadj.csv \
 results/models/03_trajectory/probabilistic_models/3class_lmw_unadj.csv | dirs
 	$(RSCRIPT) scripts/06_trajectory/59.3_trajectory_class_membership_make_tables.R
 
-results/figures/06_trajectory/curves_forest_4group.png: \
+results/figures/06_trajectory/curves_forest_3group.png: \
 scripts/06_trajectory/510_curve_forest_plots.R \
-results/figures/06_trajectory/trajectory_4class_curves.png \
-results/figures/06_trajectory/forest_probabilistic_class_odds_unadj.png \
+results/figures/06_trajectory/trajectory_3class_curves.png \
+results/figures/06_trajectory/forest_probabilistic_2class_odds_unadj.png \
 results/figures/06_trajectory/forest_probabilistic_3class_odds_unadj.png | dirs
 	$(RSCRIPT) scripts/06_trajectory/510_curve_forest_plots.R
 	

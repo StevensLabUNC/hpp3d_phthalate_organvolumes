@@ -12,8 +12,8 @@ unadj <- rbind(lmw_unadj, hmw_unadj, rep_unadj) %>%
   arrange(comparison) %>% 
   mutate(exp = rep(exps, 2)) %>% 
   mutate(exp = factor(exp, levels = exps)) %>% 
-  mutate(comparison = factor(comparison, levels = c("Class 1 vs Class 3",
-                                                    "Class 2 vs Class 3"))) %>% 
+  mutate(comparison = factor(comparison, levels = c("Class 2 vs Class 3",
+                                                    "Class 1 vs Class 3"))) %>% 
   filter(contrast_type == "Simultaneous mixture increase") %>% 
   mutate(group = factor(group, levels = c("LMW Phthalates", "HMW Phthalates", "Replacements")))
 
@@ -26,8 +26,8 @@ unadj_results <- ggplot(unadj, aes(x = OR, y = group, color = comparison)) +
   geom_point(position = position_dodge(width = 0.6),
              size = 2) +
   facet_wrap(~ comparison, ncol = 2,
-             labeller = labeller(comparison = c("Class 1 vs Class 3" = "Medium vs Large",
-                                                "Class 2 vs Class 3" = "Small vs Large"))) +
+             labeller = labeller(comparison = c("Class 2 vs Class 3" = "Medium vs Large",
+                                                "Class 1 vs Class 3" = "Small vs Large"))) +
   labs(x = "Odds ratio of class membership associated with doubling of exposure (mixture)") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev(levels(unadj$group))) +
@@ -47,8 +47,8 @@ adj <- rbind(lmw_adj, hmw_adj, rep_adj) %>%
   arrange(comparison) %>% 
   mutate(exp = rep(exps, 2)) %>% 
   mutate(exp = factor(exp, levels = exps)) %>% 
-  mutate(comparison = factor(comparison, levels = c("Class 1 vs Class 3",
-                                                    "Class 2 vs Class 3"))) %>% 
+  mutate(comparison = factor(comparison, levels = c("Class 2 vs Class 3",
+                                                    "Class 1 vs Class 3"))) %>% 
   filter(contrast_type == "Simultaneous mixture increase") %>% 
   mutate(group = factor(group, levels = c("LMW Phthalates", "HMW Phthalates", "Replacements")))
 
@@ -61,8 +61,8 @@ adj_results <- ggplot(adj, aes(x = OR, y = group, color = comparison)) +
   geom_point(position = position_dodge(width = 0.6),
              size = 2) +
   facet_wrap(~ comparison, ncol = 2,
-             labeller = labeller(comparison = c("Class 1 vs Class 3" = "Medium vs Large",
-                                                "Class 2 vs Class 3" = "Small vs Large"))) +
+             labeller = labeller(comparison = c("Class 2 vs Class 3" = "Medium vs Large",
+                                                "Class 1 vs Class 3" = "Small vs Large"))) +
   labs(x = "Odds ratio of class membership associated with doubling of exposure (mixture)") +
   theme(axis.title.y = element_blank()) + 
   scale_y_discrete(limits = rev(levels(unadj$group))) +

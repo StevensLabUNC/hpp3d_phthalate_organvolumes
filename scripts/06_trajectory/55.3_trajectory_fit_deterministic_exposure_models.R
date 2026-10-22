@@ -27,7 +27,7 @@ ind_data <- imp_data %>%
   ungroup()
 
 data <- merge(ind_data, post, all.x = TRUE, by = "Record") %>% 
-  mutate(class = factor(class, levels = c(3, 1, 2)))
+  mutate(class = factor(class, levels = c(3, 2, 1)))
 
 
 fit_multinom_group <- function(data, exposure_vars, covariates = NULL,

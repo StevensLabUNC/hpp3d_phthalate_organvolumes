@@ -39,8 +39,8 @@ postout <- merge(post, outs, all.x = TRUE, by = "Record")
 
 
 class_table <- postout %>% 
-  mutate(class = case_when(class == 1 ~ "Medium",
-                           class == 2 ~ "Small",
+  mutate(class = case_when(class == 1 ~ "Small",
+                           class == 2 ~ "Medium",
                            class == 3 ~ "Large"),
          Any_prior_preg = ifelse(Any_prior_preg == "Yes", "Any prior pregnancy", "No prior pregnancy"),
          race_eth = case_when(race_eth == "Black Non-Hispanic" ~ "Black Non-Hispanic",

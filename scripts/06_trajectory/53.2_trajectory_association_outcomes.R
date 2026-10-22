@@ -14,12 +14,12 @@ imp_data <- read.csv("derived_data\\imputed_dataset.csv") %>%
          liver = 2^(log_liver),
          efw = 2^(log_efw))
 
-mod4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_multivariate.rds")
-mbrain4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_brain.rds")
-mliver4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_liver.rds")
-mefw4 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_4class_efw.rds")
+mod2 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_2class_multivariate.rds")
+mbrain2 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_2class_brain.rds")
+mliver2 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_2class_liver.rds")
+mefw2 <- readRDS("results\\models\\03_trajectory\\fits\\trajectory_2class_efw.rds")
 
-post <- predictClass(mod4, imp_data, subject = "Record")
+post <- predictClass(mod2, imp_data, subject = "Record")
 
 outs <- read_csv(raw_data_path) %>% 
   select(Record, all_of(demographics),
@@ -40,15 +40,12 @@ postout <- merge(post, outs, all.x = TRUE, by = "Record")
 
 class_table <- postout %>% 
   mutate(class = case_when(class == 1 ~ "Small",
-                           class == 2 ~ "Medium, symmetric brain growth",
-                           class == 3 ~ "Large",
-                           class == 4 ~ "Medium, asymmetric brain growth"),
+                           class == 2 ~ "Large"),
          Any_prior_preg = ifelse(Any_prior_preg == "Yes", "Any prior pregnancy", "No prior pregnancy"),
          race_eth = case_when(race_eth == "Black Non-Hispanic" ~ "Black Non-Hispanic",
                               race_eth == "White Non-Hispanic" ~ "White Non-Hispanic",
                               race_eth %in% c("Hispanic", "Other") ~ "Other")) %>%
-  mutate(class = factor(class, levels = c("Large", "Medium, symmetric brain growth",
-                                          "Medium, asymmetric brain growth", "Small"))) %>% 
+  mutate(class = factor(class, levels = c("Large", "Small"))) %>% 
   tbl_summary(include = c(age, race_eth, highest_edu_r, Any_prior_preg, smoking, alcohol_new, drugs_new, bmi, sex_nb,
                           wgtg_nb, ga_weeks_delivery, apgar_bin, nicu, gdm_mom, hdp_mom),
               by = class,
@@ -74,4 +71,4 @@ class_table <- postout %>%
   bold_labels() %>% 
   modify_caption("Characteristics By Trajectory Group Assignment")
 
-gtsave(as_gt(class_table), "results\\tables\\05_trajectory\\trajectory_group_table.html")
+gtsave(as_gt(class_table), "results\\tables\\05_trajectory\\trajectory_2group_table.html")

@@ -1,0 +1,4 @@
+"group","model","comparison","term","contrast_type","log_or","se","OR","CI_low","CI_high","p_value"
+"Replacements","Adjusted","Class 1 vs Class 2","log_preg_dehtp","Individual biomarker",0.133084319206677,0.147157564770294,1.14234631600524,0.856120186639896,1.52426624912611,0.365801284980201
+"Replacements","Adjusted","Class 1 vs Class 2","log_preg_dinch","Individual biomarker",0.0318501759174411,0.182529452923869,1.03236282090517,0.721871920097023,1.47640178862206,0.861477755656131
+"Replacements","Adjusted","Class 1 vs Class 2","log_preg_dehtp + log_preg_dinch","Simultaneous mixture increase",0.0918088706401016,0.193906907904655,1.09615529459822,0.749575173063141,1.60298322710656,0.635878756549168

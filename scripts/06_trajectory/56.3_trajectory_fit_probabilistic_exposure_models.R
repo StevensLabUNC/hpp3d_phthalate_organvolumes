@@ -34,7 +34,7 @@ ind_data <- imp_data %>%
   ungroup()
 
 data <- merge(post, ind_data, all.x = TRUE, by = "Record") %>% 
-  mutate(class = factor(class, levels = c(3, 1, 2)))
+  mutate(class = factor(class, levels = c(3, 2, 1)))
 
 
 fit_multinom_prob_group <- function(data, exposure_vars, covariates = NULL,
