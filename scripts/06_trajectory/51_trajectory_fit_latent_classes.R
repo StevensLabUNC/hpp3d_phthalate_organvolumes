@@ -154,6 +154,16 @@ mbrain3_u <- upd_mm3[[1]]
 mliver3_u <- upd_mm3[[2]]
 mefw3_u <- upd_mm3[[3]]
 
+upd_mm4 <- update(mm4)
+mbrain4_u <- upd_mm4[[1]]
+mliver4_u <- upd_mm4[[2]]
+mefw4_u <- upd_mm4[[3]]
+
+upd_mm5 <- update(mm5)
+mbrain5_u <- upd_mm5[[1]]
+mliver5_u <- upd_mm5[[2]]
+mefw5_u <- upd_mm5[[3]]
+
 saveRDS(mm2, "results\\models\\03_trajectory\\fits\\trajectory_2class_multivariate.rds")
 saveRDS(mbrain2_u, "results\\models\\03_trajectory\\fits\\trajectory_2class_brain.rds")
 saveRDS(mliver2_u, "results\\models\\03_trajectory\\fits\\trajectory_2class_liver.rds")
@@ -163,3 +173,13 @@ saveRDS(mm3, "results\\models\\03_trajectory\\fits\\trajectory_3class_multivaria
 saveRDS(mbrain3_u, "results\\models\\03_trajectory\\fits\\trajectory_3class_brain.rds")
 saveRDS(mliver3_u, "results\\models\\03_trajectory\\fits\\trajectory_3class_liver.rds")
 saveRDS(mefw3_u, "results\\models\\03_trajectory\\fits\\trajectory_3class_efw.rds")
+
+saveRDS(mm4, "results\\models\\03_trajectory\\fits\\trajectory_4class_multivariate.rds")
+saveRDS(mbrain4_u, "results\\models\\03_trajectory\\fits\\trajectory_4class_brain.rds")
+saveRDS(mliver4_u, "results\\models\\03_trajectory\\fits\\trajectory_4class_liver.rds")
+saveRDS(mefw4_u, "results\\models\\03_trajectory\\fits\\trajectory_4class_efw.rds")
+
+saveRDS(mm5, "results\\models\\03_trajectory\\fits\\trajectory_5class_multivariate.rds")
+saveRDS(mbrain5_u, "results\\models\\03_trajectory\\fits\\trajectory_5class_brain.rds")
+saveRDS(mliver5_u, "results\\models\\03_trajectory\\fits\\trajectory_5class_liver.rds")
+saveRDS(mefw5_u, "results\\models\\03_trajectory\\fits\\trajectory_5class_efw.rds")
